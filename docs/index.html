@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>财富管理多 Agent 原型 · 演示视频</title>
+<meta name="description" content="LangChain + LangGraph 财富管理多 Agent 原型：一句话理财目标 → 参数确认 → 客户画像 → 目标量化 → 配置方案 → 产品筛选 → 三层合规检查 → 人工审批门。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Cpath d='M32 13 51 32 32 51 13 32Z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0f172a; --ink2: #334155; --muted: #64748b; --line: #e2e8f0;
+    --blue: #1d4ed8; --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background:
+      radial-gradient(58rem 30rem at -8% -10%, rgba(147, 197, 253, .55), transparent 62%),
+      radial-gradient(48rem 28rem at 104% 4%, rgba(165, 243, 252, .5), transparent 60%),
+      radial-gradient(46rem 26rem at 45% 112%, rgba(199, 210, 254, .55), transparent 60%),
+      #f4f6fb;
+    padding: 28px 16px 44px;
+  }
+  main { width: 100%; max-width: 1180px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 14px; margin: 0 4px 16px; }
+  .logo {
+    width: 48px; height: 48px; border-radius: 15px; flex: none;
+    background: linear-gradient(140deg, #1d4ed8, #3b82f6 60%, #60a5fa);
+    display: grid; place-items: center; color: #fff;
+    box-shadow: 0 12px 24px -12px rgba(29, 78, 216, .75);
+  }
+  h1 { margin: 0; font-size: clamp(20px, 2.6vw, 28px); letter-spacing: -.01em; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .card {
+    background: rgba(255, 255, 255, .92); border: 1px solid rgba(226, 232, 240, .9);
+    border-radius: 26px; padding: 12px; backdrop-filter: blur(12px);
+    box-shadow: 0 30px 70px -40px rgba(15, 23, 42, .45);
+  }
+  video {
+    display: block; width: 100%; height: auto; border-radius: 18px; background: #0f172a;
+    aspect-ratio: 16 / 10;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 8px 4px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; color: var(--ink2);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
+  .c1 { background: #dbeafe; } .c1 i { background: #2563eb; }
+  .c2 { background: #dcfce7; } .c2 i { background: #16a34a; }
+  .c3 { background: #fef3c7; } .c3 i { background: #d97706; }
+  .c4 { background: #e0e7ff; } .c4 i { background: #4f46e5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  a.btn {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 13.5px;
+    font-weight: 600; padding: 9px 16px; border-radius: 999px; transition: transform .15s ease, background .15s ease;
+  }
+  a.btn:active { transform: scale(.97); }
+  a.dark { background: var(--ink); color: #fff; }
+  a.dark:hover { background: #1e293b; }
+  a.light { background: #fff; color: var(--ink); border: 1px solid rgba(15, 23, 42, .1); }
+  a.light:hover { background: #f1f5f9; }
+  a.primary { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; box-shadow: 0 10px 20px -12px rgba(29, 78, 216, .8); }
+  a.primary:hover { filter: brightness(1.06); }
+
+  section.gallery { margin-top: 30px; }
+  section.gallery h2 { font-size: 18px; margin: 0 4px 12px; letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  figure.shot {
+    margin: 0; background: rgba(255, 255, 255, .92); border: 1px solid rgba(226, 232, 240, .9);
+    border-radius: 20px; overflow: hidden; box-shadow: 0 22px 50px -36px rgba(15, 23, 42, .45);
+  }
+  figure.shot.wide { grid-column: 1 / -1; }
+  figure.shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  figure.shot figcaption { padding: 11px 16px 13px; font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  figure.shot figcaption b { color: var(--ink); }
+  footer { margin: 18px 4px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  footer code { font-family: ui-monospace, Consolas, monospace; color: var(--ink2); }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    figure.shot.wide { grid-column: auto; }
+    .card { border-radius: 20px; padding: 8px; }
+    video { border-radius: 14px; }
+    .meta { padding: 12px 4px 2px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8 21.2 12 12 21.2 2.8 12Z"></path>
+        <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </div>
+    <div>
+      <h1>财富管理多 Agent 原型 · 演示视频</h1>
+      <p>一句话理财目标 → 参数确认 → 客户画像 → 目标量化 → 配置方案 → 产品筛选 → 合规检查 → 人工审批</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <video controls playsinline preload="metadata" poster="demo-poster.jpg">
+      <source src="demo.mp4" type="video/mp4">
+      你的浏览器不支持 HTML5 视频，请<a href="demo.mp4">下载视频</a>观看。
+    </video>
+    <div class="meta">
+      <div class="chips">
+        <span class="chip c1"><i></i>40 秒 · 1440×900</span>
+        <span class="chip c2"><i></i>完整投顾五步法 · 4 道人工复核门</span>
+        <span class="chip c3"><i></i>离线 Stub 演示模式（无需 API Key）</span>
+        <span class="chip c4"><i></i>动态陪伴 · 合规检查 · 报告导出</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/renmengjie99-cell/wealth-agent">GitHub 仓库</a>
+        <a class="btn light" href="demo.mp4" download>下载 MP4</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>界面截图</h2>
+    <div class="grid">
+      <figure class="shot wide">
+        <img src="screenshots/overview.png" alt="工作台总览：完整投顾五步法运行完成后的三栏工作区">
+        <figcaption><b>工作台总览</b> · 左：自然语言输入；中：步骤条、人工审批卡与实时事件时间线；右：客户画像与目标量化（真实 qwen-plus 运行）。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/approval.png" alt="人工复核门：客户画像复核">
+        <figcaption><b>人工复核门</b> · 画像、刚性目标、配置方案、产品短名单逐步审批，可同意、驳回重做或人工修订 JSON。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/allocation.png" alt="配置方案：舱位环形图、压力测试与约束校验">
+        <figcaption><b>配置方案</b> · 全球分舱比例、预期收益区间、压力测试、约束校验与配置逻辑推演。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/screening.png" alt="产品短名单：主推产品、指标与剔除记录">
+        <figcaption><b>产品短名单</b> · 各资产类别的主推 / 备选产品、近 3 年指标、合同要点与剔除记录。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/companion.png" alt="动态陪伴：市场异动解读报告">
+        <figcaption><b>动态陪伴</b> · 事件 / 阈值 / 定时三类触发报告：市场异动解读、再平衡清单、季度复盘。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    视频内容：选择「完整投顾五步法」→ 输入一句话目标 → 参数确认 → 客户画像追问 → 客户画像 / 刚性目标 / 产品短名单人工复核 → 目标量化、配置方案与产品短名单结果 → 动态陪伴（模拟市场异动）→ 合规提示与免责声明。<br>
+    说明：视频为<b>离线 Stub 演示模式</b>实录（确定性演示数据，不调用外部模型，无需 API Key）；产品、行情、合同均为合成演示数据，不构成任何投资建议或收益承诺；原型不连接真实交易系统。<br>
+    源码：<code>github.com/renmengjie99-cell/wealth-agent</code>
+  </footer>
+</main>
+</body>
+</html>

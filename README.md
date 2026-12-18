@@ -9,6 +9,10 @@
 
 没有 API Key 也能完整运行：内置确定性 `StubAgent` 走同一套图、工具协议、Schema 校验和审计流程。
 
+[![▶ 观看 40 秒演示视频](docs/demo-poster.jpg)](https://renmengjie99-cell.github.io/wealth-agent/)
+
+▶ **在线播放**：[演示视频播放页](https://renmengjie99-cell.github.io/wealth-agent/)（点击封面直接播放 · 40 秒 · 离线 Stub 演示实录） · [下载 MP4](docs/demo.mp4)
+
 ![页面总览：完整投顾五步法完成后的三栏工作区（真实 qwen-plus 运行）](docs/screenshots/overview.png)
 
 ---
@@ -71,6 +75,13 @@
 | ![动态陪伴报告](docs/screenshots/companion.png) | ![导出报告](docs/screenshots/report.png) |
 
 > 截图为演示数据下的真实页面输出；页面依赖 CDN 加载 ECharts（离线环境图表不显示，其余功能不受影响）。
+
+### 演示视频
+
+- 在线播放（GitHub Pages）：<https://renmengjie99-cell.github.io/wealth-agent/>
+- 文件：`docs/demo.mp4`（1440×900，H.264 / yuv420p，25fps，约 40 秒，约 2.9MB），封面 `docs/demo-poster.jpg`
+- 内容：选择「完整投顾五步法」→ 输入一句话目标 → 参数确认 → 客户画像追问 → 客户画像 / 刚性目标 / 产品短名单人工复核 → 结果展示 → 动态陪伴（模拟市场异动）→ 合规提示
+- 说明：**离线 Stub 演示模式实录**（确定性演示数据，不调用外部模型，无需 API Key）；页面中的产品、行情、合同均为合成演示数据
 
 ---
 
@@ -357,7 +368,7 @@ wealth-agent/
 ├── scripts/                   # backup.py / metrics.py / create_user.py
 ├── deploy/                    # systemd / nginx / Hugging Face Space README 模板
 ├── tests/                     # pytest 测试（离线）
-├── docs/screenshots/          # README 页面截图
+├── docs/                      # GitHub Pages 演示页（index.html、demo.mp4、封面）与页面截图
 ├── .github/                   # CI 与 Issue/PR 模板
 ├── Dockerfile / .dockerignore / render.yaml  # 离线 Stub 演示镜像与 Render 免费部署模板
 ├── .env.example
