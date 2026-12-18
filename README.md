@@ -6,6 +6,15 @@
 >
 > **技术原型，仅供学习与演示，不构成任何投资建议或收益承诺，也不连接任何真实交易系统。**
 
+`Python 3.11+` · `LangChain 1.x` · `LangGraph` · `FastAPI` · `Pydantic v2` · `SSE` · `SQLite` · `APScheduler` · `Qwen (DashScope)` · `pytest` · `MIT`
+
+[![CI](https://github.com/renmengjie99-cell/langchain-wealth-multiagent/actions/workflows/ci.yml/badge.svg)](https://github.com/renmengjie99-cell/langchain-wealth-multiagent/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#快速开始)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Web%20API-009688?logo=fastapi&logoColor=white)](#后端架构)
+[![LangChain 1.x](https://img.shields.io/badge/LangChain-1.x-1C3C3C)](#技术栈)
+[![LangGraph](https://img.shields.io/badge/LangGraph-Orchestration-ff6f61)](#后端架构)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **LangChain 财富多智能体系统** 是一个基于 **LangChain 1.x + LangGraph + FastAPI** 的多智能体财富管理原型：
 自然语言输入 → 槽位抽取与追问 → 参数确认 → 客户画像 → 目标量化 → 资产配置 → 产品筛选 → 三层合规检查 → 人工审批门 → 版本化结果与审计；另有独立的「动态陪伴」图，支持事件 / 阈值 / 定时三类触发报告，以及一个带登录角色、报告导出与运维脚本的交互页面。
 
@@ -22,8 +31,9 @@
 ## 目录
 
 - [功能特性](#功能特性)
+- [技术栈](#技术栈)
 - [页面截图](#页面截图)
-- [架构](#架构)
+- [后端架构](#后端架构)
 - [快速开始](#快速开始)
 - [页面演示怎么走](#页面演示怎么走)
 - [配置项](#配置项)
@@ -50,7 +60,8 @@
 | L3 五步法 | `quick_goal`（目标量化）与 `full_advisory`（客户画像 → 目标量化 → 配置方案 → 产品筛选 → 合规检查 → 审批门）；4 个可版本化 Skill；确定性计算工具；三层合规（词表 + 否定语境豁免 → LLM 语义判定 fail-closed → 标准揭示注入） |
 | L4 动态陪伴 | 独立陪伴图：市场异动解读、纪律提醒（再平衡确认门）、季度复盘；APScheduler 调度；幂等触发器与运行记录；只新增 `companion_report`，不改写上游 artifact |
 | L5 产品化 | 本地登录与 `advisor`/`client` 角色、审批留名（`decided_by`）、可打印 HTML 报告导出、`/api/metrics`、备份 / 指标 / 建用户脚本、systemd 与 nginx 部署样例、外部数据环境变量覆盖 |
-| 工程化 | 79 个离线测试（无需 Key / 无需网络）、GitHub Actions CI、模型输出异常自动重试 + 确定性 Stub 回退（审计记录 `agent_fallback`） |
+| 后端工程 | FastAPI 应用工厂 + 后台 `asyncio` 任务、进程内事件总线（单调 `seq` / 历史回放 / `after=` 断点续传）、SSE 实时推送、SQLite WAL + 线程锁、PBKDF2 鉴权、APScheduler 调度、幂等触发器 |
+| 工程化 | 79 个离线测试（无需 Key / 无需网络）、GitHub Actions CI（Python 3.11 / 3.12）、模型输出异常自动重试 + 确定性 Stub 回退（审计记录 `agent_fallback`） |
 
 ### 几个核心设计原则
 
@@ -61,6 +72,24 @@
 - **合规是硬门**：禁用话术词表（带否定语境豁免）→ LLM 语义判定（失败即拦截，fail-closed）→ 注入标准揭示与免责声明；合规失败会回到生产者重做，超过上限升级人工。
 - **人在环上（HITL）**：画像、刚性目标、配置方案、产品短名单、再平衡确认等关键步骤通过 LangGraph `interrupt()` 暂停，等待审批 / 驳回 / 人工修订。
 - **可追溯**：会话、消息、artifact 多版本、审计事件存入 SQLite（`wealth_agent.db`），图检查点存 `checkpoints.db`。
+
+---
+
+## 技术栈
+
+| 层次 | 技术 | 在本项目中的用途 |
+| --- | --- | --- |
+| 语言 / 运行时 | **Python 3.11+** | 后端、Agent 节点、确定性工具、测试 |
+| 多智能体编排 | **LangChain 1.x**（`create_agent`、工具调用、`response_format` 结构化输出）、**LangGraph 1.x**（`StateGraph`、`Command`、`interrupt()`、`AsyncSqliteSaver`） | 各业务 Agent 用 `create_agent` 生成 Pydantic 契约产物；主图 / 陪伴图用确定性 LangGraph 编排；人工审批门用 `interrupt()` 挂起、`Command(resume=…)` 恢复同一 `thread_id` 检查点 |
+| 模型接入 | `langchain-openai`（`ChatOpenAI`）→ 阿里云百炼 DashScope OpenAI 兼容接口；主模型 `qwen-plus`，合规判定 `qwen-flash` | 所有模型调用走同一 OpenAI 兼容层（可换成任意兼容服务）；未配置 Key 时自动切换离线 `StubAgent` |
+| Web 后端 | **FastAPI** + Uvicorn（ASGI）、Pydantic v2 | REST API、请求体校验、静态页面托管、SSE `StreamingResponse`、鉴权中间件与角色依赖 |
+| 实时通信 | **SSE**（Server-Sent Events）+ 自研事件总线 `server/bus.py` | 节点进度、工具调用、合规结果、审批中断实时推送；事件带单调 `seq`，支持历史回放与 `after=` 增量续传 |
+| 数据契约 | Pydantic v2（`wealth_agent/contracts/`） | 每个 Agent 的输入 / 输出强类型契约，`create_agent(response_format=…)` 自动校验 |
+| 持久化 | **SQLite**（WAL、跨线程锁）+ LangGraph `AsyncSqliteSaver` | 业务表（会话 / 消息 / artifact 多版本 / 审计 / 触发器 / 陪伴运行 / 用户 / token）与图检查点（`checkpoints.db`） |
+| 定时调度 | **APScheduler** | 动态陪伴的季度 / 年度 cron 触发（`interval_seconds` 可用于秒级演示），触发幂等去重 |
+| 安全 / 鉴权 | 标准库 `hashlib.pbkdf2_hmac`（SHA-256，随机盐）+ 随机不透明 token + HttpOnly Cookie | 本地登录、`advisor` / `client` 角色、审批留名（`decided_by`） |
+| 前端 | 原生 HTML / CSS / JavaScript + ECharts（CDN） | 三栏工作台、步骤条、审批卡、结果可视化（零构建、单页） |
+| 测试 / CI / 部署 | **pytest**（79 条离线测试）、**GitHub Actions**（3.11 / 3.12）、Docker、systemd / nginx 样例 | 全离线测试（StubAgent + 本地假 HTTP 服务）；CI 自动跑测试；SSE 反代需 `proxy_buffering off`；`Dockerfile` 提供离线 Stub 演示镜像 |
 
 ---
 
@@ -87,7 +116,9 @@
 
 ---
 
-## 架构
+## 后端架构
+
+### 多智能体图（LangGraph）
 
 主图（投顾分析）：
 
@@ -123,15 +154,128 @@ flowchart TD
 START → trigger_load → companion → compliance_check → [companion_gate 仅当 action_list 非空] → finalize → END
 ```
 
-页面与服务端：
+### 分层架构
 
-```text
-web/ (原生单页) ⇄ FastAPI (server/app.py)
-                    ├── SSE /api/sessions/{sid}/events（seq 序号 + 历史回放 + after= 增量）
-                    ├── server/runner.py（LangGraph 流事件 → 前端事件翻译）
-                    ├── server/companion.py + scheduler.py（陪伴图运行与定时触发）
-                    ├── server/auth.py（本地登录与角色）
-                    └── server/report.py（可打印 HTML 报告）
+```mermaid
+flowchart LR
+    subgraph Client["客户端"]
+        WEB["web/ 原生单页<br/>fetch + EventSource (SSE)"]
+        CLI["wealth_agent/cli.py"]
+    end
+    subgraph Server["FastAPI 后端 server/"]
+        APP["app.py<br/>路由 / 鉴权中间件 / 角色校验"]
+        RUNNER["runner.py<br/>pump() + translate()"]
+        BUS["bus.py 事件总线<br/>seq / history / subscribe"]
+        COMP["companion.py<br/>陪伴图后台任务"]
+        SCHED["scheduler.py<br/>APScheduler"]
+        AUTH["auth.py<br/>PBKDF2 + token"]
+        REPORT["report.py<br/>可打印 HTML 报告"]
+    end
+    subgraph Core["核心包 wealth_agent/"]
+        G["graph.py<br/>主图 / 陪伴图装配"]
+        N["nodes/*<br/>intake · profile_ask · goals · allocation<br/>screening · compliance_check · review_gate · companion"]
+        R["routing.py<br/>确定性路由 + 审批门"]
+        T["tools/*<br/>@tool 确定性工具"]
+        C["contracts/*<br/>Pydantic 契约"]
+        S["skill.py + skills/*/SKILL.md"]
+        CB["callbacks.py<br/>工具 / LLM 审计回调"]
+        DB["db.py Store<br/>SQLite WAL"]
+    end
+    LLM["ChatOpenAI → qwen-plus / qwen-flash<br/>（无 Key 时 StubAgent）"]
+    CKPT[("AsyncSqliteSaver<br/>checkpoints.db")]
+
+    WEB -->|REST| APP
+    WEB -->|SSE| APP
+    CLI --> G
+    APP --> RUNNER
+    APP --> COMP
+    APP --> AUTH
+    APP --> REPORT
+    APP -->|订阅 / 回放| BUS
+    APP --> DB
+    SCHED --> COMP
+    RUNNER --> G
+    COMP --> G
+    RUNNER --> BUS
+    G --> N
+    N --> R
+    N --> T
+    N --> C
+    N --> S
+    N --> LLM
+    N --> CB
+    CB --> DB
+    N --> DB
+    G --> CKPT
+```
+
+### 后端模块职责
+
+| 模块 | 职责 |
+| --- | --- |
+| `server/app.py` | FastAPI 应用工厂、全部路由、鉴权中间件与角色校验、SSE 端点、报告 / 指标接口、静态页面挂载、lifespan 启动 store / 图 / 调度器 |
+| `server/runner.py` | `pump()` 在后台执行图并消费 `tasks / updates / custom` 流；`translate()` 把 LangGraph 流块翻译为统一事件并落审计 |
+| `server/bus.py` | 进程内事件总线：单调 `seq`、有界历史（500 条）用于回放、订阅队列 fan-out |
+| `server/companion.py` | 陪伴图的后台任务、按 `trigger_id` 幂等启动、挂起中断查询与恢复 |
+| `server/scheduler.py` | APScheduler 定时触发（季度 / 年度 cron，支持秒级演示），同日去重 |
+| `server/auth.py` | PBKDF2-HMAC-SHA256 密码哈希、用户 / token 管理、Cookie 与 Bearer 鉴权 |
+| `server/report.py` | 独立可打印 HTML 报告渲染（五部分 + 合规提示 + 免责声明） |
+| `wealth_agent/graph.py` | 主图 `build_graph` 与陪伴图 `build_companion_graph` 装配（节点、条件边、checkpointer） |
+| `wealth_agent/routing.py` | 确定性路由：下一生产者、是否需要人工复核、审批门名称、合规失败重试 / 升级规则 |
+| `wealth_agent/nodes/*` | 各生产者（intake / profile / goals / allocation / screening / companion）、`compliance_check`、审批门 `gates`，含重试与 Stub 兜底 |
+| `wealth_agent/tools/*` | 确定性 `@tool`：金融计算、合规词表、PII 脱敏 / 风险评分、配置、筛选、陪伴工具 |
+| `wealth_agent/contracts/*` | Pydantic 输入 / 输出契约与标准合规揭示模板 |
+| `wealth_agent/callbacks.py` | LangChain 回调：把工具调用 / 返回 / 错误 / 模型响应写审计，并通过 `get_stream_writer` 推送 SSE `custom` 事件 |
+| `wealth_agent/db.py` | SQLite `Store`：会话、消息、artifact 多版本、审计、触发器、陪伴运行、用户、token；WAL + 跨线程锁 |
+
+### 一次完整分析的后端请求链路
+
+1. **创建会话** `POST /api/sessions`：选择流程（`quick_goal` / `full_advisory`），写入 `sessions` 表，返回 `session_id`（同时作为图执行的 `thread_id`）。
+2. **提交输入** `POST /api/sessions/{sid}/run`：参数校验后 `asyncio.create_task(runner.pump(...))` 在后台启动，接口立即返回 `202`；前端随后打开 SSE 订阅。
+3. **推进图并翻译事件** `runner.pump()`：以 `graph.astream(..., stream_mode=["tasks", "updates", "custom"])` 驱动 LangGraph；`callbacks.py` 通过 `get_stream_writer` 把工具调用 / 返回接入 `custom` 流；`translate()` 统一翻译为 `run_start`、`session_status`、`node_start` / `node_end`、`tool_call` / `tool_result`、`artifact`、`compliance_result`、`approval_required`、`question`、`review_decision`、`completed` / `failed` 等事件。
+4. **事件总线与审计** `bus.publish()`：为事件分配单调递增 `seq`，写入有界历史并 fan-out 给 SSE 订阅者；同时 `Store.log()` 写入审计表。SSE `/events?after=seq` 先回放历史再持续推送；`/state` 返回 `last_seq`，刷新后的页面据此续订，不重放旧事件。
+5. **中断与恢复**：遇到 `interrupt()` 时图挂起，`pump` 发出 `approval_required` / `question` 并结束本轮；前端 `POST /resume` 构造 `Command(resume=payload)` 从 checkpoint 恢复同一线程继续执行（approve / reject / edit / cancel / answer）。
+6. **产物版本化与收尾**：生产者产物以 `artifact` 事件推送并写入 `artifacts` 表（`draft → pending_review → approved / rejected / superseded`，同名多版本）；`finalize` 将会话置为 `completed`。
+
+### 后端关键机制
+
+| 机制 | 实现 |
+| --- | --- |
+| 确定性编排 | `routing.py` 决定下一生产者、是否需要人工复核与审批门名称；LLM 只产出符合契约的产物，不控制流程走向 |
+| 结构化输出 + 降级 | `create_agent(response_format=PydanticModel)` 校验；节点内失败重试，最终失败回退确定性 Stub 并写 `agent_fallback` 审计，产物 `model` 标记 `+stub-fallback` |
+| 人在环（HITL） | LangGraph `interrupt()` + `Command(resume=…)`；审批门覆盖画像、刚性目标、配置方案、产品短名单、再平衡确认 |
+| 三层合规硬门 | ① 禁用话术词表 + 否定语境豁免 → ② LLM 语义判定（fail-closed，异常降级人工）→ ③ 注入标准揭示 / 免责声明；不通过则回生产者重做，超过上限 `escalate` 升级人工 |
+| 事件流可靠性 | 事件带单调 `seq`；`/events?after=N` 历史回放 + 实时队列；`/state.last_seq` 让恢复页面只订阅新事件 |
+| 产物状态机 | `draft` → `pending_review`（需人工门）→ `approved` / `rejected` / `superseded`，每次重做生成新版本 |
+| 并发与线程安全 | SQLite WAL + `check_same_thread=False` + 锁；同步节点在线程池执行；会话与陪伴任务各自独立后台任务 |
+| 幂等 | `trigger_id` 重复请求返回 `409`；定时触发同一触发器同日去重；`companion_runs` 记录运行状态 |
+| 认证与角色 | PBKDF2 密码哈希 + 随机 token（HttpOnly Cookie / Bearer）；`client` 仅可发起、回答与参数确认，审批与运营接口仅 `advisor`；审批记录写入真实显示名 |
+| 运维可观测 | 全量 `audit` 表、`GET /api/metrics` 聚合、`scripts/backup.py` SQLite 在线备份、`scripts/metrics.py` |
+
+### 后端调用示例（curl）
+
+```bash
+# 1) 创建会话（完整投顾五步法）
+curl -X POST http://127.0.0.1:8000/api/sessions \
+  -H "Content-Type: application/json" \
+  -d '{"client_name":"示例客户","workflow_type":"full_advisory"}'
+
+# 2) 提交自然语言目标：异步执行，立即返回 202
+curl -X POST http://127.0.0.1:8000/api/sessions/<SID>/run \
+  -H "Content-Type: application/json" \
+  -d '{"type":"input","payload":{"text":"女儿 6 年后出国读本科，目前费用约 150 万，已准备 80 万，每月能投 1 万，稳健，可接受最大回撤 15%。"}}'
+
+# 3) 查询当前状态与待处理中断（参数确认 / 追问 / 审批门）
+curl http://127.0.0.1:8000/api/sessions/<SID>/state
+
+# 4) 回放全部事件快照 / 实时订阅 SSE
+curl "http://127.0.0.1:8000/api/sessions/<SID>/events?replay=1"
+curl -N "http://127.0.0.1:8000/api/sessions/<SID>/events"
+
+# 5) 审批通过（或 reject / edit / answer），从 checkpoint 继续执行
+curl -X POST http://127.0.0.1:8000/api/sessions/<SID>/resume \
+  -H "Content-Type: application/json" \
+  -d '{"type":"resume","payload":{"action":"approve"}}'
 ```
 
 ---
@@ -342,7 +486,7 @@ pytest -q
 ```
 
 - 共 79 个测试，**全部离线运行**：使用 StubAgent、本地假 HTTP 服务与 `tests/fakes.py`，不需要 API Key 或网络。
-- 覆盖：金融计算回代、合规词表与语义层判定、SQLite 版本化与审计、个节点图流程、中断/恢复/审批门（同意/驳回/修改）、完整五步法、三类陪伴图与工具、SSE 事件流、FastAPI 接口、登录/角色/报告导出/指标/备份脚本等。
+- 覆盖：金融计算回代、合规词表与语义层判定、SQLite 版本化与审计、各节点图流程、中断/恢复/审批门（同意/驳回/修改）、完整五步法、三类陪伴图与工具、SSE 事件流、FastAPI 接口、登录/角色/报告导出/指标/备份脚本等。
 - GitHub Actions（`.github/workflows/ci.yml`）在 Python 3.11 / 3.12 上运行同一套测试。
 
 ---
@@ -407,7 +551,7 @@ wealth-agent/
 
 - 接入真实产品库/行情 API 与合同 RAG（如 Zilliz + DashScope embedding）。
 - 评测集与自动化 Eval 脚本、CI 中加入端到端回归。
-- Docker 化、更多部署样例、结构化日志与告警。
+- 结构化日志与告警、更多部署样例。
 - 真正的多用户/多租户隔离与权限细分。
 
 ---
