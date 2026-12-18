@@ -9,11 +9,14 @@
 
 没有 API Key 也能完整运行：内置确定性 `StubAgent` 走同一套图、工具协议、Schema 校验和审计流程。
 
+![页面总览：完整投顾五步法完成后的三栏工作区（真实 qwen-plus 运行）](docs/screenshots/overview.png)
+
 ---
 
 ## 目录
 
 - [功能特性](#功能特性)
+- [页面截图](#页面截图)
 - [架构](#架构)
 - [快速开始](#快速开始)
 - [页面演示怎么走](#页面演示怎么走)
@@ -52,6 +55,22 @@
 - **合规是硬门**：禁用话术词表（带否定语境豁免）→ LLM 语义判定（失败即拦截，fail-closed）→ 注入标准揭示与免责声明；合规失败会回到生产者重做，超过上限升级人工。
 - **人在环上（HITL）**：画像、刚性目标、配置方案、产品短名单、再平衡确认等关键步骤通过 LangGraph `interrupt()` 暂停，等待审批 / 驳回 / 人工修订。
 - **可追溯**：会话、消息、artifact 多版本、审计事件存入 SQLite（`wealth_agent.db`），图检查点存 `checkpoints.db`。
+
+---
+
+## 页面截图
+
+以下截图来自一次真实的完整投顾流程（`qwen-plus`，示例输入：“女儿 6 年后出国读本科，目前费用约 150 万，已准备 80 万，每月能投 1 万，稳健，可接受最大回撤 15%”）：
+
+| 参数确认：从自然语言抽取、可修改后开始分析 | 人工复核门：同意 / 驳回 / 人工修订 JSON |
+| --- | --- |
+| ![参数确认](docs/screenshots/param-confirm.png) | ![人工复核](docs/screenshots/approval.png) |
+| 配置方案：舱位环形图、压力测试与约束校验 | 产品短名单：主推产品、指标与剔除记录 |
+| ![配置方案](docs/screenshots/allocation.png) | ![产品短名单](docs/screenshots/screening.png) |
+| 动态陪伴：市场异动解读报告（触发后经合规检查） | 报告导出：可打印的独立 HTML 报告 |
+| ![动态陪伴报告](docs/screenshots/companion.png) | ![导出报告](docs/screenshots/report.png) |
+
+> 截图为演示数据下的真实页面输出；页面依赖 CDN 加载 ECharts（离线环境图表不显示，其余功能不受影响）。
 
 ---
 
@@ -322,6 +341,7 @@ wealth-agent/
 ├── scripts/                   # backup.py / metrics.py / create_user.py
 ├── deploy/                    # systemd 与 nginx 示例
 ├── tests/                     # pytest 测试（离线）
+├── docs/screenshots/          # README 页面截图
 ├── .github/                   # CI 与 Issue/PR 模板
 ├── .env.example
 ├── requirements.txt           # 依赖范围；requirements.lock.txt 为开发机精确锁定快照
