@@ -1,8 +1,8 @@
 # Render Blueprint: free Docker web service running the offline Stub demo.
-# Deploy: https://render.com/deploy?repo=https://github.com/renmengjie99-cell/wealth-advisory-copilot
+# Deploy: https://render.com/deploy?repo=https://github.com/renmengjie99-cell/langchain-wealth-multiagent
 services:
   - type: web
-    name: wealth-advisory-copilot
+    name: langchain-wealth-multiagent
     runtime: docker
     plan: free
     region: singapore

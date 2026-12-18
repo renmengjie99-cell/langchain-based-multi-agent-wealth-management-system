@@ -1,5 +1,5 @@
 ---
-title: Wealth Advisory Copilot
+title: LangChain Wealth Multi-Agent
 emoji: 💰
 colorFrom: blue
 colorTo: indigo
@@ -7,10 +7,10 @@ sdk: docker
 app_port: 7860
 pinned: false
 license: mit
-short_description: Wealth Advisory Copilot（离线演示模式）
+short_description: LangChain 财富多智能体系统（离线演示）
 ---
 
-# Wealth Advisory Copilot · 在线演示
+# LangChain 财富多智能体系统 · 在线演示
 
 > **技术原型，仅供学习与演示，不构成任何投资建议或收益承诺，也不连接任何真实交易系统。**
 
@@ -31,7 +31,7 @@ short_description: Wealth Advisory Copilot（离线演示模式）
 6. 配置方案产出后，右栏顶部「动态陪伴（模拟触发）」工具条可点 **模拟市场异动 / 模拟持仓偏离 / 模拟季度复盘**。
 
 更多说明、架构与 CLI 用法见 GitHub 仓库：
-**https://github.com/renmengjie99-cell/wealth-advisory-copilot**
+**https://github.com/renmengjie99-cell/langchain-wealth-multiagent**
 
 ## 说明：离线演示模式（StubAgent）
 
