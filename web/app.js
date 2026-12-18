@@ -1244,6 +1244,7 @@
       const res = await fetch(`/api/sessions/${encodeURIComponent(state.sid)}/state`);
       if (!res.ok) return;
       const snapshot = await res.json();
+      state.lastSeq = Math.max(state.lastSeq || 0, snapshot.last_seq || 0);
       for (const [name, artifact] of Object.entries(snapshot.artifacts || {})) {
         if (artifact && artifact.data) {
           state.artifactsData[name] = artifact.data;
@@ -1462,7 +1463,7 @@
       if ($("workflowSelect")) $("workflowSelect").value = state.workflowType;
       setModelBadge(snapshot.model || "", snapshot.skill && snapshot.skill.version);
       initStepper();
-      state.lastSeq = 0;
+      state.lastSeq = snapshot.last_seq || 0;
       for (const [name, artifact] of Object.entries(snapshot.artifacts || {})) {
         if (artifact && artifact.data) {
           state.artifactsData[name] = artifact.data;

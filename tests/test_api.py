@@ -301,6 +301,9 @@ class ApiTests(unittest.TestCase):
         tail = self.client.get(f"/api/sessions/{sid}/events?replay=1&after={mid}").text
         tail_seqs = [int(line.split(":", 1)[1]) for line in tail.splitlines() if line.startswith("id: ")]
         self.assertTrue(all(s > mid for s in tail_seqs))
+        # /state exposes the latest event seq so a restored page can resume SSE incrementally
+        state = self.client.get(f"/api/sessions/{sid}/state").json()
+        self.assertEqual(state["last_seq"], seqs[-1])
 
 
 if __name__ == "__main__":

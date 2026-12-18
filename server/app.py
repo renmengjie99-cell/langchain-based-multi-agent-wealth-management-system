@@ -359,6 +359,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             },
             "next": list(snapshot.next or []),
             "pending_interrupts": pending_all,
+            "last_seq": app.state.bus.last_seq(sid),
             "artifacts": artifacts,
             "compliance": values.get("compliance_result"),
             "failed_reason": values.get("failed_reason"),
