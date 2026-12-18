@@ -1,17 +1,19 @@
-# 财富管理多 Agent 原型（LangChain + LangGraph）
+# Wealth Advisory Copilot
+
+> 财富管理多 Agent 原型（LangChain + LangGraph + FastAPI）
 
 > 把客户的一句话理财目标，变成可量化、可拦截、可审批、可追溯的分析报告。
 >
 > **技术原型，仅供学习与演示，不构成任何投资建议或收益承诺，也不连接任何真实交易系统。**
 
-一个基于 **LangChain 1.x + LangGraph + FastAPI** 的财富管理多 Agent 原型：
+**Wealth Advisory Copilot** 是一个基于 **LangChain 1.x + LangGraph + FastAPI** 的财富管理多 Agent 原型：
 自然语言输入 → 槽位抽取与追问 → 参数确认 → 客户画像 → 目标量化 → 资产配置 → 产品筛选 → 三层合规检查 → 人工审批门 → 版本化结果与审计；另有独立的「动态陪伴」图，支持事件 / 阈值 / 定时三类触发报告，以及一个带登录角色、报告导出与运维脚本的交互页面。
 
 没有 API Key 也能完整运行：内置确定性 `StubAgent` 走同一套图、工具协议、Schema 校验和审计流程。
 
-[![▶ 观看 40 秒演示视频](docs/demo-poster.jpg)](https://renmengjie99-cell.github.io/wealth-agent/)
+[![▶ 观看 40 秒演示视频](docs/demo-poster.jpg)](https://renmengjie99-cell.github.io/wealth-advisory-copilot/)
 
-▶ **在线播放**：[演示视频播放页](https://renmengjie99-cell.github.io/wealth-agent/)（点击封面直接播放 · 40 秒 · 离线 Stub 演示实录） · [下载 MP4](docs/demo.mp4)
+▶ **在线播放**：[演示视频播放页](https://renmengjie99-cell.github.io/wealth-advisory-copilot/)（点击封面直接播放 · 40 秒 · 离线 Stub 演示实录） · [下载 MP4](docs/demo.mp4)
 
 ![页面总览：完整投顾五步法完成后的三栏工作区（真实 qwen-plus 运行）](docs/screenshots/overview.png)
 
@@ -78,7 +80,7 @@
 
 ### 演示视频
 
-- 在线播放（GitHub Pages）：<https://renmengjie99-cell.github.io/wealth-agent/>
+- 在线播放（GitHub Pages）：<https://renmengjie99-cell.github.io/wealth-advisory-copilot/>
 - 文件：`docs/demo.mp4`（1440×900，H.264 / yuv420p，25fps，约 40 秒，约 2.9MB），封面 `docs/demo-poster.jpg`
 - 内容：选择「完整投顾五步法」→ 输入一句话目标 → 参数确认 → 客户画像追问 → 客户画像 / 刚性目标 / 产品短名单人工复核 → 结果展示 → 动态陪伴（模拟市场异动）→ 合规提示
 - 说明：**离线 Stub 演示模式实录**（确定性演示数据，不调用外部模型，无需 API Key）；页面中的产品、行情、合同均为合成演示数据
@@ -327,7 +329,7 @@ docker run --rm -p 7860:7860 wealth-agent
 
 **Render 免费 Web Service**：根目录已带 [`render.yaml`](render.yaml)（free 计划、512MB、闲置会休眠、冷启动约 30–60 秒），点下面按钮登录 Render 即可按模板创建：
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/renmengjie99-cell/wealth-agent)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/renmengjie99-cell/wealth-advisory-copilot)
 
 **Hugging Face Spaces（Docker SDK）**：Space 用的 README 模板见 [`deploy/huggingface/README.md`](deploy/huggingface/README.md)（含 `sdk: docker` 与 `app_port: 7860` front matter）。注意：截至 2026-12，Hugging Face 对免费账号不再开放 Docker / Gradio Space（需要 PRO 订阅）；有订阅时将该 README 作为 Space 仓库根目录的 `README.md`，连同 `Dockerfile` 及运行所需目录一起推送即可。公开演示建议保持 Stub 离线模式，**不要把真实模型 Key 放进公共空间**。
 
