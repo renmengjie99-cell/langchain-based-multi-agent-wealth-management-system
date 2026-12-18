@@ -304,6 +304,18 @@ python scripts/create_user.py alice 'strong-password' --role client --name 客�
 - SQLite 场景建议单 worker 运行：`uvicorn server.app:app --host 127.0.0.1 --port 8000`，并定期执行备份脚本。
 - 对外部署前务必：设置 `WEALTH_AUTH_REQUIRED=1`、修改默认演示密码、加 HTTPS、限制访问来源。
 
+### Docker 与 Hugging Face Spaces 在线演示
+
+仓库提供 [Dockerfile](Dockerfile)，默认以**离线 Stub 模式**运行（`WEALTH_FAKE_MODEL=1`，无需 API Key，不调用外部模型，监听 7860 端口）：
+
+```bash
+docker build -t wealth-agent .
+docker run --rm -p 7860:7860 wealth-agent
+# 打开 http://127.0.0.1:7860/
+```
+
+Hugging Face Spaces（Docker SDK）部署：Space 用的 README 模板见 [`deploy/huggingface/README.md`](deploy/huggingface/README.md)（含 `sdk: docker` 与 `app_port: 7860` front matter）。将该 README 作为 Space 仓库根目录的 `README.md`，连同 `Dockerfile` 及运行所需目录一起推送即可。公开演示建议保持 Stub 离线模式，**不要把真实模型 Key 放进公共 Space**。
+
 ---
 
 ## 测试
@@ -339,10 +351,11 @@ wealth-agent/
 ├── data/                      # 合成演示数据（产品、合同节选、市场状态、历史事件）
 ├── examples/                  # CLI 示例输入 JSON
 ├── scripts/                   # backup.py / metrics.py / create_user.py
-├── deploy/                    # systemd 与 nginx 示例
+├── deploy/                    # systemd / nginx / Hugging Face Space README 模板
 ├── tests/                     # pytest 测试（离线）
 ├── docs/screenshots/          # README 页面截图
 ├── .github/                   # CI 与 Issue/PR 模板
+├── Dockerfile / .dockerignore # 离线 Stub 演示镜像（监听 7860）
 ├── .env.example
 ├── requirements.txt           # 依赖范围；requirements.lock.txt 为开发机精确锁定快照
 ├── run.cmd
