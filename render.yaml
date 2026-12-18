@@ -1,0 +1,14 @@
+# Render Blueprint: free Docker web service running the offline Stub demo.
+# Deploy: https://render.com/deploy?repo=https://github.com/renmengjie99-cell/wealth-agent
+services:
+  - type: web
+    name: wealth-agent-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: WEALTH_FAKE_MODEL
+        value: "1"
+      - key: WEALTH_AUTH_REQUIRED
+        value: "0"

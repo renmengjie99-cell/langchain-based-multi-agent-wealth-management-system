@@ -304,9 +304,9 @@ python scripts/create_user.py alice 'strong-password' --role client --name 客�
 - SQLite 场景建议单 worker 运行：`uvicorn server.app:app --host 127.0.0.1 --port 8000`，并定期执行备份脚本。
 - 对外部署前务必：设置 `WEALTH_AUTH_REQUIRED=1`、修改默认演示密码、加 HTTPS、限制访问来源。
 
-### Docker 与 Hugging Face Spaces 在线演示
+### Docker 与在线演示部署（Render 免费版 / Hugging Face Spaces）
 
-仓库提供 [Dockerfile](Dockerfile)，默认以**离线 Stub 模式**运行（`WEALTH_FAKE_MODEL=1`，无需 API Key，不调用外部模型，监听 7860 端口）：
+仓库提供 [Dockerfile](Dockerfile)，默认以**离线 Stub 模式**运行（`WEALTH_FAKE_MODEL=1`，无需 API Key，不调用外部模型；端口读 `$PORT`，默认 7860）：
 
 ```bash
 docker build -t wealth-agent .
@@ -314,7 +314,11 @@ docker run --rm -p 7860:7860 wealth-agent
 # 打开 http://127.0.0.1:7860/
 ```
 
-Hugging Face Spaces（Docker SDK）部署：Space 用的 README 模板见 [`deploy/huggingface/README.md`](deploy/huggingface/README.md)（含 `sdk: docker` 与 `app_port: 7860` front matter）。将该 README 作为 Space 仓库根目录的 `README.md`，连同 `Dockerfile` 及运行所需目录一起推送即可。公开演示建议保持 Stub 离线模式，**不要把真实模型 Key 放进公共 Space**。
+**Render 免费 Web Service**：根目录已带 [`render.yaml`](render.yaml)（free 计划、512MB、闲置会休眠、冷启动约 30–60 秒），点下面按钮登录 Render 即可按模板创建：
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/renmengjie99-cell/wealth-agent)
+
+**Hugging Face Spaces（Docker SDK）**：Space 用的 README 模板见 [`deploy/huggingface/README.md`](deploy/huggingface/README.md)（含 `sdk: docker` 与 `app_port: 7860` front matter）。注意：截至 2026-12，Hugging Face 对免费账号不再开放 Docker / Gradio Space（需要 PRO 订阅）；有订阅时将该 README 作为 Space 仓库根目录的 `README.md`，连同 `Dockerfile` 及运行所需目录一起推送即可。公开演示建议保持 Stub 离线模式，**不要把真实模型 Key 放进公共空间**。
 
 ---
 
@@ -355,7 +359,7 @@ wealth-agent/
 ├── tests/                     # pytest 测试（离线）
 ├── docs/screenshots/          # README 页面截图
 ├── .github/                   # CI 与 Issue/PR 模板
-├── Dockerfile / .dockerignore # 离线 Stub 演示镜像（监听 7860）
+├── Dockerfile / .dockerignore / render.yaml  # 离线 Stub 演示镜像与 Render 免费部署模板
 ├── .env.example
 ├── requirements.txt           # 依赖范围；requirements.lock.txt 为开发机精确锁定快照
 ├── run.cmd

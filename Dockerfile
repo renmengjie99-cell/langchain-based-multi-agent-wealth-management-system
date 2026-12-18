@@ -31,4 +31,5 @@ ENV HOME=/home/user
 
 EXPOSE 7860
 
-CMD ["uvicorn", "server.app:app", "--host", "0.0.0.0", "--port", "7860"]
+# PORT defaults to 7860 (Hugging Face Spaces); Render and similar PaaS set $PORT.
+CMD ["sh", "-c", "exec uvicorn server.app:app --host 0.0.0.0 --port ${PORT:-7860}"]
