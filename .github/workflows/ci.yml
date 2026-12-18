@@ -17,8 +17,8 @@ jobs:
       # 测试全部离线运行（StubAgent / 本地假 HTTP 服务），不需要任何真实 API Key
       WEALTH_FAKE_MODEL: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
