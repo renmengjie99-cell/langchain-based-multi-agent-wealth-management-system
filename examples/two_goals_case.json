@@ -1,0 +1,33 @@
+{
+  "input_type": "Customer_Wish_List",
+  "client_name": "双目标示例客户",
+  "wishes": [
+    {
+      "goal_id": "G001",
+      "wish_name": "子女海外教育",
+      "description": "6 年后出国读本科",
+      "years": 6,
+      "current_cost_reference": 1500000,
+      "current_savings": 800000,
+      "monthly_savings_capacity": 10000,
+      "cost_type": "education",
+      "rigidity": "rigid"
+    },
+    {
+      "goal_id": "G002",
+      "wish_name": "品质养老",
+      "description": "20 年后退休",
+      "years": 20,
+      "current_cost_reference": 3000000,
+      "current_savings": 500000,
+      "monthly_savings_capacity": 5000,
+      "cost_type": "living",
+      "rigidity": "flexible"
+    }
+  ],
+  "customer_risk_profile": {
+    "max_drawdown_tolerance": 0.18,
+    "investment_experience": "有限",
+    "behavioral_bias": "损失厌恶倾向"
+  }
+}

@@ -1,0 +1,10 @@
+skill_id: CP-KYC-001
+name: customer-profile
+version: 1.0.0
+artifact_name: profile
+output_model: CustomerProfile
+tools:
+  - risk_score
+  - pii_scrub
+gates:
+  - profile_review

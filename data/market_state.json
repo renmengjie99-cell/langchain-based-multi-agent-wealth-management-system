@@ -1,0 +1,11 @@
+{
+  "economic_cycle_stage": "温和复苏",
+  "market_vix_level": 18,
+  "key_valuation_metrics": {
+    "equity_pe_percentile": 0.35,
+    "bond_yield_level": "中等偏低"
+  },
+  "macro_outlook": "权益适度乐观，债市谨慎；市场情绪中性偏暖",
+  "source": "data/market_state.json（演示样例，非实时行情）",
+  "as_of": "2026-12-18"
+}

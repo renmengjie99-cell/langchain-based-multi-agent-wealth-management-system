@@ -1,0 +1,15 @@
+# systemd unit example for a Linux server deployment (adjust paths/user)
+[Unit]
+Description=Wealth Management Agent (FastAPI + LangGraph)
+After=network.target
+
+[Service]
+User=wealth
+WorkingDirectory=/opt/wealth-agent
+EnvironmentFile=/opt/wealth-agent/.env
+ExecStart=/opt/wealth-agent/.venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

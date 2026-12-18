@@ -1,0 +1,14 @@
+skill_id: wealth-product-screening
+name: product-screening
+version: 1.0.0
+artifact_name: screening
+output_model: ScreenedPortfolio
+tools:
+  - product_query
+  - hard_filter
+  - rank_products
+  - contract_rag
+  - contract_key_points
+  - compliance_check
+gates:
+  - screening_review

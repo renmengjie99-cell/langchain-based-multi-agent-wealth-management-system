@@ -1,0 +1,101 @@
+"""Pydantic data contracts shared across the runtime, tools, and storage."""
+
+from .common import (
+    ALLOCATION_COMPLIANCE_NOTE,
+    COMPANION_COMPLIANCE_NOTE,
+    GOAL_COMPLIANCE_NOTE,
+    PROFILE_COMPLIANCE_NOTE,
+    SCREENING_COMPLIANCE_NOTE,
+    STANDARD_NOTES,
+)
+from .compliance import ComplianceVerdict
+from .intake import IntakeResult
+from .goal import (
+    GoalInput,
+    GoalOutput,
+    ImplementationPath,
+    QuantifiedGoal,
+    RiskBudget,
+    RiskProfile,
+    TargetProfile,
+    Wish,
+)
+from .profile import (
+    BasicProfile,
+    ConstraintProfile,
+    CustomerProfile,
+    GoalProfileItem,
+    ProfileAskResult,
+    ProfileRisk,
+)
+from .allocation import (
+    AllocationPlan,
+    AssetClassAllocation,
+    CockpitAllocation,
+    ConstraintCompliance,
+    CoreSatelliteSplit,
+    PortfolioSummary,
+    SimulatedCharacteristics,
+)
+from .screening import (
+    ContractKeyPoints,
+    ExcludedItem,
+    KeyMetrics,
+    ScreenedAssetClass,
+    ScreenedPortfolio,
+    ShortlistItem,
+)
+from .companion import (
+    REPORT_MODELS,
+    CompanionReportEnvelope,
+    DisciplineReminder,
+    MarketVolatilityReport,
+    PortfolioSnapshot,
+    QuarterlyReviewReport,
+    TriggerEvent,
+)
+
+__all__ = [
+    "ALLOCATION_COMPLIANCE_NOTE",
+    "COMPANION_COMPLIANCE_NOTE",
+    "GOAL_COMPLIANCE_NOTE",
+    "PROFILE_COMPLIANCE_NOTE",
+    "SCREENING_COMPLIANCE_NOTE",
+    "STANDARD_NOTES",
+    "ComplianceVerdict",
+    "IntakeResult",
+    "GoalInput",
+    "GoalOutput",
+    "ImplementationPath",
+    "QuantifiedGoal",
+    "RiskBudget",
+    "RiskProfile",
+    "TargetProfile",
+    "Wish",
+    "BasicProfile",
+    "ConstraintProfile",
+    "CustomerProfile",
+    "GoalProfileItem",
+    "ProfileAskResult",
+    "ProfileRisk",
+    "AllocationPlan",
+    "AssetClassAllocation",
+    "CockpitAllocation",
+    "ConstraintCompliance",
+    "CoreSatelliteSplit",
+    "PortfolioSummary",
+    "SimulatedCharacteristics",
+    "ContractKeyPoints",
+    "ExcludedItem",
+    "KeyMetrics",
+    "ScreenedAssetClass",
+    "ScreenedPortfolio",
+    "ShortlistItem",
+    "REPORT_MODELS",
+    "CompanionReportEnvelope",
+    "DisciplineReminder",
+    "MarketVolatilityReport",
+    "PortfolioSnapshot",
+    "QuarterlyReviewReport",
+    "TriggerEvent",
+]

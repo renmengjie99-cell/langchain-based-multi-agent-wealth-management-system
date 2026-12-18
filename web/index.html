@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>财富目标规划助手</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span>财富目标规划助手</span>
+      <span class="badge" id="modelBadge">模型：—</span>
+    </div>
+    <div class="top-actions">
+      <select id="workflowSelect" class="workflow-select" title="选择分析流程">
+        <option value="quick_goal" selected>快捷目标量化</option>
+        <option value="full_advisory">完整投顾五步法</option>
+      </select>
+      <span class="status-pill status-idle" id="statusBadge">未开始</span>
+      <a class="btn secondary" id="exportBtn" href="#" target="_blank" rel="noopener" hidden>导出报告</a>
+      <button class="btn secondary" id="newBtn" type="button">新建分析</button>
+      <span class="badge" id="userBadge" hidden></span>
+      <button class="btn secondary" id="loginBtn" type="button" hidden>登录</button>
+      <button class="btn secondary" id="logoutBtn" type="button" hidden>退出</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ① 输入 -->
+    <section class="panel">
+      <h2><span class="num">①</span> 输入</h2>
+      <p class="hint">用一句话描述您的理财目标；助手会先抽取参数并请您确认，然后开始分析。</p>
+
+      <div class="chat">
+        <div class="chat-log" id="chatLog">
+          <div class="chat-empty" id="chatEmpty">例如：女儿 6 年后出国读本科，目前费用约 150 万，已准备 80 万，每月能投 1 万，稳健，可接受最大回撤 15%。</div>
+        </div>
+        <div class="chat-composer">
+          <textarea id="chatInput" rows="3" placeholder="描述您的理财目标…（Ctrl+Enter 发送）"></textarea>
+          <button class="btn primary" id="chatSend" type="button">发送</button>
+        </div>
+      </div>
+
+      <details class="form-details" id="formDetails">
+        <summary>精确表单（可选）</summary>
+      <form id="goalForm" novalidate>
+        <label class="field">
+          <span>目标名称</span>
+          <input id="wish_name" type="text" value="子女海外教育" maxlength="60" required>
+        </label>
+        <div class="row-2">
+          <label class="field">
+            <span>距离使用还有几年</span>
+            <input id="years" type="number" min="1" max="60" step="1" value="6" required>
+          </label>
+          <label class="field">
+            <span>目标类型</span>
+            <select id="cost_type">
+              <option value="education" selected>教育（默认通胀 5%）</option>
+              <option value="medical">医疗养老（6%）</option>
+              <option value="living">生活消费（2.5%）</option>
+              <option value="other">其他（3%）</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>当前总费用（元）</span>
+          <input id="current_cost_reference" type="number" min="1" step="1000" value="1500000" required>
+        </label>
+        <div class="row-2">
+          <label class="field">
+            <span>已为该目标准备（元）</span>
+            <input id="current_savings" type="number" min="0" step="1000" value="800000">
+          </label>
+          <label class="field">
+            <span>每月可投入（元）</span>
+            <input id="monthly_savings_capacity" type="number" min="0" step="500" value="10000">
+          </label>
+        </div>
+        <label class="field">
+          <span>可接受最大回撤：<output id="drawdownOut">15%</output></span>
+          <input id="max_drawdown_pct" type="range" min="0" max="30" step="1" value="15">
+        </label>
+        <label class="field">
+          <span>目标刚性</span>
+          <select id="rigidity">
+            <option value="rigid" selected>刚性（到期必须使用）</option>
+            <option value="flexible">可调整（期限或目标可协商）</option>
+          </select>
+        </label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn primary wide" id="submitBtn" type="submit">开始分析</button>
+      </form>
+      </details>
+      <p class="hint small">输入内容仅用于本地演示；请勿填写真实姓名、身份证号或银行卡号。</p>
+    </section>
+
+    <!-- ② 分析过程 -->
+    <section class="panel">
+      <h2><span class="num">②</span> 分析过程</h2>
+      <ol class="stepper" id="stepper" aria-label="分析步骤"></ol>
+      <div id="cardArea"></div>
+      <h3 class="sub-title">事件时间线</h3>
+      <div class="timeline" id="timeline">
+        <div class="tl-empty">暂无事件，提交后实时显示。</div>
+      </div>
+    </section>
+
+    <!-- ③ 分析结果 -->
+    <section class="panel result-panel">
+      <h2><span class="num">③</span> 分析结果</h2>
+      <div class="companion-bar" id="companionBar" hidden>
+        <span class="companion-title">动态陪伴（模拟触发）</span>
+        <button class="btn secondary small-btn" id="companionEventBtn" type="button">模拟市场异动</button>
+        <button class="btn secondary small-btn" id="companionDriftBtn" type="button">模拟持仓偏离</button>
+        <button class="btn secondary small-btn" id="companionReviewBtn" type="button">模拟季度复盘</button>
+      </div>
+      <div id="resultArea">
+        <p class="muted">提交后这里会显示量化结果：目标金额、所需年化收益率、风险预算判断与敏感性分析。</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="loginOverlay" hidden>
+    <form class="login-card" id="loginForm">
+      <h3>登录财富目标规划助手</h3>
+      <p class="hint small">本地演示账号：advisor / advisor123（顾问）、client / client123（客户）。部署前请修改密码。</p>
+      <label class="field"><span>用户名</span><input id="loginUsername" type="text" autocomplete="username" required></label>
+      <label class="field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="loginError"></p>
+      <button class="btn primary wide" type="submit">登录</button>
+    </form>
+  </div>
+
+  <footer class="disclaimer">
+    合规提示：本工具输出由 AI 生成，基于明示假设的数学推演，不构成任何收益承诺或担保；投资有风险，决策需谨慎，并须由持牌顾问复核。
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

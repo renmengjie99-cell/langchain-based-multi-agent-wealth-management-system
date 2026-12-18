@@ -1,0 +1,13 @@
+skill_id: dynamic-rebalancing-and-companion
+name: dynamic-companion
+version: 1.0.0
+artifact_name: companion_report
+output_model: CompanionReport
+tools:
+  - portfolio_status
+  - rebalance_calc
+  - attribution_brinson
+  - historical_analog
+  - compliance_check
+gates:
+  - rebalance_confirm

@@ -1,0 +1,10 @@
+skill_id: GQ-CFP-002
+name: goal-quantification-engine
+version: 1.1.0
+artifact_name: goal_quantification
+output_model: GoalOutput
+tools:
+  - calculate_goal
+  - compliance_check
+gates:
+  - rigid_goal_review

@@ -1,0 +1,13 @@
+skill_id: AA-CFP-003
+name: asset-allocation
+version: 1.0.0
+artifact_name: allocation
+output_model: AllocationPlan
+tools:
+  - map_cockpit
+  - split_risk_budget
+  - core_satellite_ratio
+  - stress_test
+  - compliance_check
+gates:
+  - allocation_review
