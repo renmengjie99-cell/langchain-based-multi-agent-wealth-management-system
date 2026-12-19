@@ -28,8 +28,19 @@
 
 ---
 
+## 全局框架图
+
+![LangChain 财富多智能体系统 · 全局框架图与前后端交互时序图](docs/architecture-diagram.png)
+
+> 高清原图：[PNG](docs/architecture-diagram.png) · [可编辑 SVG](docs/architecture-diagram.svg)（2560×1520，可直接导入 Figma / draw.io 二次编辑）
+
+> 图中以概念名词展示前端、后端与多 Agent 协作：主Agent（LangGraph 主图）、槽位抽取 / 客户画像 / 目标量化 / 资产配置 / 产品筛选 / 合规审查 / 动态陪伴 Agent，以及 Skill、确定性工具、Pydantic 契约、图记忆与业务记忆、三层合规、HITL 审批门；底部 8 步归纳前后端交互时序。
+
+---
+
 ## 目录
 
+- [全局框架图](#全局框架图)
 - [功能特性](#功能特性)
 - [技术栈](#技术栈)
 - [页面截图](#页面截图)
