@@ -133,92 +133,21 @@
 
 主图（投顾分析）：
 
-```mermaid
-flowchart TD
-    START([START]) --> intake["intake 槽位抽取"]
-    intake -->|缺字段| clarify["clarify 追问"]
-    clarify --> intake
-    intake -->|字段齐全| confirm_gate{"confirm_gate 参数确认"}
-    confirm_gate -->|quick_goal| goals["goals 目标量化"]
-    confirm_gate -->|full_advisory| profile_ask["profile_ask 客户画像"]
-    profile_ask <-->|信息不足| profile_wait["profile_wait 等待回答"]
-    profile_ask -->|画像完成| compliance_check["compliance_check 合规检查"]
-    goals --> compliance_check
-    allocation["allocation 配置方案"] --> compliance_check
-    screening["screening 产品筛选"] --> compliance_check
-    compliance_check -->|通过且需要复核| review_gate{"review_gate 审批门"}
-    compliance_check -->|通过且无需复核| next["下一生产者 / finalize"]
-    compliance_check -->|未通过且重试未超限| producer["回到生产者重做"]
-    compliance_check -->|未通过且达上限| escalate["escalate 升级人工"]
-    review_gate -->|approve| next
-    review_gate -->|reject / edit| producer
-    next --> finalize["finalize"] --> END([END])
-```
+![投顾主图 · LangGraph 多智能体编排](docs/multi-agent-graph.png)
+
+> 高清原图：[PNG](docs/multi-agent-graph.png) · [可编辑 SVG](docs/multi-agent-graph.svg)
 
 - `quick_goal` 生产者顺序：`goals`。
 - `full_advisory` 生产者顺序：`profile → goals → allocation → screening`。
 - `review_gate` 的审批门名称按生产者决定：`profile_review`、`rigid_goal_review`、`allocation_review`、`screening_review`（陪伴图为 `rebalance_confirm`）。
 
-动态陪伴图（独立 `StateGraph`，与主图共用 checkpointer，但只追加新的 `companion_report` artifact）：
-
-```text
-START → trigger_load → companion → compliance_check → [companion_gate 仅当 action_list 非空] → finalize → END
-```
+动态陪伴图（独立 `StateGraph`，与主图共用 checkpointer，但只追加新的 `companion_report` artifact）：图中底部轨道展示了完整链路 —— `trigger_load → companion → compliance_check → [companion_gate 仅当 action_list 非空] → finalize → END`。
 
 ### 分层架构
 
-```mermaid
-flowchart LR
-    subgraph Client["客户端"]
-        WEB["web/ 原生单页<br/>fetch + EventSource (SSE)"]
-        CLI["wealth_agent/cli.py"]
-    end
-    subgraph Server["FastAPI 后端 server/"]
-        APP["app.py<br/>路由 / 鉴权中间件 / 角色校验"]
-        RUNNER["runner.py<br/>pump() + translate()"]
-        BUS["bus.py 事件总线<br/>seq / history / subscribe"]
-        COMP["companion.py<br/>陪伴图后台任务"]
-        SCHED["scheduler.py<br/>APScheduler"]
-        AUTH["auth.py<br/>PBKDF2 + token"]
-        REPORT["report.py<br/>可打印 HTML 报告"]
-    end
-    subgraph Core["核心包 wealth_agent/"]
-        G["graph.py<br/>主图 / 陪伴图装配"]
-        N["nodes/*<br/>intake · profile_ask · goals · allocation<br/>screening · compliance_check · review_gate · companion"]
-        R["routing.py<br/>确定性路由 + 审批门"]
-        T["tools/*<br/>@tool 确定性工具"]
-        C["contracts/*<br/>Pydantic 契约"]
-        S["skill.py + skills/*/SKILL.md"]
-        CB["callbacks.py<br/>工具 / LLM 审计回调"]
-        DB["db.py Store<br/>SQLite WAL"]
-    end
-    LLM["ChatOpenAI → qwen-plus / qwen-flash<br/>（无 Key 时 StubAgent）"]
-    CKPT[("AsyncSqliteSaver<br/>checkpoints.db")]
+![分层架构 · 从交互页面到多智能体内核](docs/layered-architecture.png)
 
-    WEB -->|REST| APP
-    WEB -->|SSE| APP
-    CLI --> G
-    APP --> RUNNER
-    APP --> COMP
-    APP --> AUTH
-    APP --> REPORT
-    APP -->|订阅 / 回放| BUS
-    APP --> DB
-    SCHED --> COMP
-    RUNNER --> G
-    COMP --> G
-    RUNNER --> BUS
-    G --> N
-    N --> R
-    N --> T
-    N --> C
-    N --> S
-    N --> LLM
-    N --> CB
-    CB --> DB
-    N --> DB
-    G --> CKPT
-```
+> 高清原图：[PNG](docs/layered-architecture.png) · [可编辑 SVG](docs/layered-architecture.svg)
 
 ### 后端模块职责
 
