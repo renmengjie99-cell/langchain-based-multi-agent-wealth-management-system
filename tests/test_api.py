@@ -79,7 +79,7 @@ class ApiTests(unittest.TestCase):
     def test_index_and_static_assets_served(self):
         res = self.client.get("/")
         self.assertEqual(res.status_code, 200)
-        self.assertIn("LangChain 多智能体财富管理系统", res.text)
+        self.assertIn("Wealth Multi-Agent", res.text)
         self.assertIn("/app.js", res.text)
         js = self.client.get("/app.js")
         self.assertEqual(js.status_code, 200)

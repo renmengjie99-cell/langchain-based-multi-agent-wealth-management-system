@@ -1,5 +1,5 @@
 ---
-title: LangChain-based Multi-Agent Wealth Management System
+title: Wealth Multi-Agent
 emoji: 💰
 colorFrom: blue
 colorTo: indigo
@@ -7,10 +7,10 @@ sdk: docker
 app_port: 7860
 pinned: false
 license: mit
-short_description: LangChain 多智能体财富管理系统（离线演示）
+short_description: Wealth Multi-Agent 财富多智能体（离线演示）
 ---
 
-# LangChain 多智能体财富管理系统 · 在线演示
+# Wealth Multi-Agent · 在线演示
 
 > **技术原型，仅供学习与演示，不构成任何投资建议或收益承诺，也不连接任何真实交易系统。**
 
@@ -31,7 +31,7 @@ short_description: LangChain 多智能体财富管理系统（离线演示）
 6. 配置方案产出后，右栏顶部「动态陪伴（模拟触发）」工具条可点 **模拟市场异动 / 模拟持仓偏离 / 模拟季度复盘**。
 
 更多说明、架构与 CLI 用法见 GitHub 仓库：
-**https://github.com/renmengjie99-cell/langchain-based-multi-agent-wealth-management-system**
+**https://github.com/renmengjie99-cell/wealth-multiagent**
 
 ## 说明：离线演示模式（StubAgent）
 

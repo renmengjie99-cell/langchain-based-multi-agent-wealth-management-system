@@ -1,4 +1,4 @@
-/* LangChain 多智能体财富管理系统 · 前端（原生 JS，无构建步骤） */
+/* Wealth Multi-Agent · 前端（原生 JS，无构建步骤） */
 (() => {
   "use strict";
 
