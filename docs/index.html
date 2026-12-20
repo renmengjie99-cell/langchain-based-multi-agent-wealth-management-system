@@ -73,6 +73,7 @@
 
   section.orchestration { margin-top: 30px; }
   section.orchestration h2 { font-size: 18px; margin: 0 4px 12px; letter-spacing: -.01em; }
+  .orch-figure { margin: 4px 0 16px; }
   .lead { margin: 0 4px 14px; color: var(--ink2); font-size: 13.5px; line-height: 1.75; }
   .lead b { color: var(--ink); }
   .lead code, .agent code, .orch-note code, footer code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #1e3a8a; background: rgba(219, 234, 254, .65); padding: 1px 5px; border-radius: 6px; }
@@ -155,6 +156,11 @@
       本系统的<b>主 Agent</b>不是另一个大模型，而是 <b>LangGraph 主图 / 陪伴图 + 确定性路由 + 共享状态</b>：负责拆解流程、挑下一个子 Agent、在审批门暂停等人工、汇总结果并收尾。
       <b>6 个子 Agent</b>由 LangChain <code>create_agent</code> 构建，各自只有一份 Skill 说明书、一组固定工具和一个 Pydantic 输出契约；彼此不直接对话，只通过共享状态里的结构化产物交接。
     </p>
+
+    <figure class="shot wide orch-figure">
+      <img src="multi-agent-orchestration.png" alt="多 Agent 编排流程图：主 Agent 调度、六位子 Agent、合规三关与人工拍板" loading="lazy">
+      <figcaption><b>一图看懂</b> · 主 Agent（流程调度员）如何给六位子 Agent 派活、收成果、过合规三关、停下来等人拍板，以及一次完整投顾的 8 步顺序（高清原图与可编辑 SVG 见仓库 <code>docs/multi-agent-orchestration.png</code>）。</figcaption>
+    </figure>
 
     <div class="flow" aria-label="主 Agent 与子 Agent 交互流程">
       <div class="flow-step"><b>① 下发任务</b>主 Agent 按岗位裁剪上游字段，拼成一条 JSON 任务</div>
