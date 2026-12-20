@@ -207,7 +207,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     await asyncio.gather(*all_tasks, return_exceptions=True)
                 store.close()
 
-    app = FastAPI(title="财富目标规划助手", version="0.5.0", lifespan=lifespan)
+    app = FastAPI(title="LangChain 多智能体财富管理系统", version="0.5.0", lifespan=lifespan)
 
     # ── auth helpers / middleware (L5) ──
     PUBLIC_API = {"/api/health", "/api/auth/login", "/api/auth/logout", "/api/auth/me"}

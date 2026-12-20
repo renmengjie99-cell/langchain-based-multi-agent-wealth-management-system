@@ -1,6 +1,6 @@
-# LangChain 财富多智能体系统
+# LangChain 多智能体财富管理系统
 
-> **LangChain Wealth Multi-Agent** · 基于 LangChain 1.x + LangGraph + FastAPI 的多智能体财富管理原型
+> **LangChain-based Multi-Agent Wealth Management System** · 基于 LangChain 1.x + LangGraph + FastAPI 的多智能体财富管理原型
 >
 > 把客户的一句话理财目标，变成可量化、可拦截、可审批、可追溯的分析报告。
 >
@@ -8,21 +8,21 @@
 
 `Python 3.11+` · `LangChain 1.x` · `LangGraph` · `FastAPI` · `Pydantic v2` · `SSE` · `SQLite` · `APScheduler` · `Qwen (DashScope)` · `pytest` · `MIT`
 
-[![CI](https://github.com/renmengjie99-cell/langchain-wealth-multiagent/actions/workflows/ci.yml/badge.svg)](https://github.com/renmengjie99-cell/langchain-wealth-multiagent/actions/workflows/ci.yml)
+[![CI](https://github.com/renmengjie99-cell/langchain-based-multi-agent-wealth-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/renmengjie99-cell/langchain-based-multi-agent-wealth-management-system/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#快速开始)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Web%20API-009688?logo=fastapi&logoColor=white)](#后端架构)
 [![LangChain 1.x](https://img.shields.io/badge/LangChain-1.x-1C3C3C)](#技术栈)
 [![LangGraph](https://img.shields.io/badge/LangGraph-Orchestration-ff6f61)](#后端架构)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**LangChain 财富多智能体系统** 是一个基于 **LangChain 1.x + LangGraph + FastAPI** 的多智能体财富管理原型：
+**LangChain 多智能体财富管理系统** 是一个基于 **LangChain 1.x + LangGraph + FastAPI** 的多智能体财富管理原型：
 自然语言输入 → 槽位抽取与追问 → 参数确认 → 客户画像 → 目标量化 → 资产配置 → 产品筛选 → 三层合规检查 → 人工审批门 → 版本化结果与审计；另有独立的「动态陪伴」图，支持事件 / 阈值 / 定时三类触发报告，以及一个带登录角色、报告导出与运维脚本的交互页面。
 
 没有 API Key 也能完整运行：内置确定性 `StubAgent` 走同一套图、工具协议、Schema 校验和审计流程。
 
-[![▶ 观看 40 秒演示视频](docs/demo-poster.jpg)](https://renmengjie99-cell.github.io/langchain-wealth-multiagent/)
+[![▶ 观看 40 秒演示视频](docs/demo-poster.jpg)](https://renmengjie99-cell.github.io/langchain-based-multi-agent-wealth-management-system/)
 
-▶ **在线播放**：[演示视频播放页](https://renmengjie99-cell.github.io/langchain-wealth-multiagent/)（点击封面直接播放 · 40 秒 · 离线 Stub 演示实录） · [下载 MP4](docs/demo.mp4)
+▶ **在线播放**：[演示视频播放页](https://renmengjie99-cell.github.io/langchain-based-multi-agent-wealth-management-system/)（点击封面直接播放 · 40 秒 · 离线 Stub 演示实录） · [下载 MP4](docs/demo.mp4)
 
 ![页面总览：完整投顾五步法完成后的三栏工作区（真实 qwen-plus 运行）](docs/screenshots/overview.png)
 
@@ -30,7 +30,7 @@
 
 ## 全局框架图
 
-![LangChain 财富多智能体系统 · 全局框架图与前后端交互时序图](docs/architecture-diagram.png)
+![LangChain 多智能体财富管理系统 · 全局框架图与前后端交互时序图](docs/architecture-diagram.png)
 
 > 高清原图：[PNG](docs/architecture-diagram.png) · [可编辑 SVG](docs/architecture-diagram.svg)（2560×1520，可直接导入 Figma / draw.io 二次编辑）
 
@@ -120,7 +120,7 @@
 
 ### 演示视频
 
-- 在线播放（GitHub Pages）：<https://renmengjie99-cell.github.io/langchain-wealth-multiagent/>
+- 在线播放（GitHub Pages）：<https://renmengjie99-cell.github.io/langchain-based-multi-agent-wealth-management-system/>
 - 文件：`docs/demo.mp4`（1440×900，H.264 / yuv420p，25fps，约 40 秒，约 2.9MB），封面 `docs/demo-poster.jpg`
 - 内容：选择「完整投顾五步法」→ 输入一句话目标 → 参数确认 → 客户画像追问 → 客户画像 / 刚性目标 / 产品短名单人工复核 → 结果展示 → 动态陪伴（模拟市场异动）→ 合规提示
 - 说明：**离线 Stub 演示模式实录**（确定性演示数据，不调用外部模型，无需 API Key）；页面中的产品、行情、合同均为合成演示数据
@@ -413,7 +413,7 @@ docker run --rm -p 7860:7860 wealth-agent
 
 **Render 免费 Web Service**：根目录已带 [`render.yaml`](render.yaml)（free 计划、512MB、闲置会休眠、冷启动约 30–60 秒），点下面按钮登录 Render 即可按模板创建：
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/renmengjie99-cell/langchain-wealth-multiagent)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/renmengjie99-cell/langchain-based-multi-agent-wealth-management-system)
 
 **Hugging Face Spaces（Docker SDK）**：Space 用的 README 模板见 [`deploy/huggingface/README.md`](deploy/huggingface/README.md)（含 `sdk: docker` 与 `app_port: 7860` front matter）。注意：截至 2026-12，Hugging Face 对免费账号不再开放 Docker / Gradio Space（需要 PRO 订阅）；有订阅时将该 README 作为 Space 仓库根目录的 `README.md`，连同 `Dockerfile` 及运行所需目录一起推送即可。公开演示建议保持 Stub 离线模式，**不要把真实模型 Key 放进公共空间**。
 
