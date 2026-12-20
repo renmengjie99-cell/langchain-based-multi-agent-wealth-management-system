@@ -129,6 +129,142 @@
 
 ## 后端架构
 
+### 多 Agent 系统编排（主 Agent 与子 Agent 的交互）
+
+本系统的“主 Agent”不是另一个大模型，而是 **LangGraph 主图 / 陪伴图 + `routing.py` 确定性路由 + 共享 `AdvisoryState`**：它负责拆解流程、选择下一个子 Agent、决定何时暂停等人工、汇总结果并收尾。**子 Agent** 是用 LangChain 1.x `create_agent` 构建的 6 个岗位 Agent，各自只有一份 Skill 说明书、一组固定工具和一个 Pydantic 输出契约；它们不保存对话历史，也不直接互相调用。
+
+#### 角色与交互协议
+
+| 角色 | 实现 | 职责 |
+| --- | --- | --- |
+| 主 Agent（编排器） | LangGraph `StateGraph` 主图 / 陪伴图 + `routing.py` + `State` + `AsyncSqliteSaver` | 按流程调度子 Agent；把上游产物裁剪后打包成 JSON 任务；校验返回值；调用合规检查；在审批门处 `interrupt()` 暂停；维护状态、版本化产物与检查点 |
+| 子 Agent（6 个） | `create_agent(model, tools, system_prompt=Skill, response_format=契约)` + 节点包装函数 | 在单岗位内自主调用工具、观察结果、提交结构化产物（或向用户追问） |
+| 合规评审 | `compliance_check` 节点（词表 + 语义判定小模型 + 标准揭示注入） | 对每个子 Agent 的产物做三层合规检查，决定放行 / 退回 / 升级 |
+| 人工 | 审批门节点（`interrupt` / `Command(resume=…)`） | 参数确认、画像 / 刚性目标 / 配置 / 短名单复核、再平衡确认、升级处理 |
+
+**统一调用约定**（主 Agent → 子 Agent → 主 Agent）：
+
+```python
+result = sub_agent.invoke(
+    {"messages": [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]},
+    config={"callbacks": [AuditCallbackHandler(...)]},
+)
+artifact = result["structured_response"]   # 已由 Pydantic 契约校验
+```
+
+- **下发任务**：主 Agent 只把该岗位需要的上游字段拼成一条 JSON 用户消息（如配置岗位拿 `goals + goal_list_for_mapping + profile + market_state + review_comment + validation_errors`），不传其他岗位的对话历史；重做时把审核 / 校验意见一并带上。
+- **子 Agent 内部循环**：LangChain tool-calling 循环（思考 → 选工具 → 填参数 → 调工具 → 观察结果 → 再思考），直到调用 `response_format` 工具提交结构化结果。
+- **返回与校验**：节点把 `structured_response` 转成 Pydantic 对象，执行岗位校验 / 兜底，`store.save_artifact(...)` 落版本，返回状态增量给主 Agent。
+- **过程可观测**：`AuditCallbackHandler` 把工具调用、返回、出错、模型响应写入审计表，同时通过 `get_stream_writer` 推送 SSE `custom` 事件，页面时间线实时可见。
+
+**一次 `full_advisory` 的交互时序**：
+
+```text
+用户输入
+  → [主 Agent] intake 子 Agent ──(IntakeResult)──▶ 缺字段? clarify(interrupt 追问) → 回到 intake
+                                                  齐全? confirm_gate(interrupt 确认/修改/取消)
+  → [主 Agent] 按 workflow_type 依次调度：profile → goals → allocation → screening
+       对每个子 Agent：
+         主 Agent 拼 JSON 任务 → 子 Agent（工具循环）→ structured_response
+         → 节点校验 / 兜底 → save_artifact(draft)
+         → compliance_check（三层）
+              ├─ 不通过 → 带 review_comment 重调同一子 Agent（≤3 次）→ escalate(人工 retry/abort)
+              ├─ 通过且需复核 → review_gate(interrupt：approve→下一个 / reject→带意见重做 / edit→校验后再合规)
+              └─ 通过且无需复核 → 下一个子 Agent 或 finalize
+  → [主 Agent] finalize：会话置 completed，发 completed 事件
+```
+
+**子 Agent 与主 Agent 的输入 / 输出一览**：
+
+| 子 Agent | 主 Agent 传入 | 子 Agent 返回（契约） | 可调用工具 | 人工复核门 |
+| --- | --- | --- | --- | --- |
+| 需求接收 `intake` | `user_input` | `IntakeResult` | 无 | `param_confirm`（参数确认） |
+| 客户画像 `profile` | `goal_input`、`profile_transcript`、`review_comment` | `ProfileAskResult`（`done` + `CustomerProfile` 或 `question`） | `risk_score`、`pii_scrub`、`compliance_check` | `profile_review`（必过） |
+| 目标量化 `goals` | `goal_input`、`review_comment` | `GoalOutput` | `calculate_goal`、`compliance_check` | `rigid_goal_review`（刚性或超预算时） |
+| 资产配置 `allocation` | `goals`、`goal_list_for_mapping`、`profile`、`market_state`、`review_comment`、`validation_errors` | `AllocationPlan` | `map_cockpit`、`split_risk_budget`、`core_satellite_ratio`、`stress_test`、`compliance_check` | `allocation_review`（目标跨舱位时） |
+| 产品筛选 `screening` | `allocation`、`constraints`、`preselected_by_role`、`review_comment`、`validation_errors` | `ScreenedPortfolio` | `product_query`、`hard_filter`、`rank_products`、`contract_rag`、`contract_key_points`、`compliance_check` | `screening_review`（必过） |
+| 动态陪伴 `companion` | `trigger`、`portfolio_snapshot`、`profile_summary`、`goals_summary`、`allocation_summary`、`screening_summary`、`validation_errors` | `CompanionReportEnvelope` | `portfolio_status`、`rebalance_calc`、`attribution_brinson`、`historical_analog`、`compliance_check` | `rebalance_confirm`（有 `action_list` 时） |
+
+主 Agent 自身还负责两类“非子 Agent 节点”：`compliance_check`（合规评审）和 `gates`（追问、参数确认、复核、升级），以及首尾的 `finalize`。
+
+#### 各子 Agent 的工作流程与能力
+
+##### 1) 需求接收子 Agent（`intake`）
+
+- **能力**：从自然语言抽取目标参数（目标名称、年限、当前费用、已准备资金、每月可投入、目标类型、刚性、可接受回撤），完成单位换算；缺字段时一次只问一个最关键的问题；根据用户表述判断 `workflow_type`；只抽明确说的信息、不编造；表单 / 接口直接传入 `goal_input` 时跳过模型。
+- **工作流程**：
+  1. 主 Agent 把 `{"user_input": ...}` 交给子 Agent（无工具，直接按提示词规则抽取）；
+  2. 返回 `IntakeResult`：`goal_input` 完整且无缺失 → 主 Agent 进入 `confirm_gate` 参数确认；否则把 `missing_fields` 与 `clarification_question` 交给 `clarify` 节点暂停追问；
+  3. 用户回答后以 `[补充] ...` 追加到 `user_input`，主 Agent 重新调度本子 Agent；
+  4. 参数确认卡可确认 / 修改后再次确认 / 取消；通过后进入画像或目标量化。
+- **输入 / 输出**：`user_input` → `IntakeResult`。
+- **稳定性**：最多 2 次尝试；离线切换为规则版 `StubIntakeAgent`。
+
+##### 2) 客户画像子 Agent（`profile`）
+
+- **能力**：多轮 KYC 追问并整理画像——基本情况、风险画像（风险评分 / 可接受回撤 / 投资经验 / 行为偏差）、约束画像（禁止品类、流动性需求、币种需求、ESG 偏好）、目标画像、待确认问题；调用风险评分与敏感信息脱敏工具；用禁用词工具自检。
+- **工作流程**：
+  1. 主 Agent 传入 `goal_input`、已有 `profile_transcript`（历史问答）与 `review_comment`；
+  2. 子 Agent 判断信息够不够：不够 → 返回 `ProfileAskResult(done=False, question=...)`；够了 → 返回 `ProfileAskResult(done=True, profile=CustomerProfile)`；
+  3. 不够时：主 Agent 进 `profile_wait` 节点 `interrupt` 展示问题，用户回答后把 `{question, answer}` 追加进记录，再调度本子 Agent；
+  4. 够了时：保存 `profile` 产物（状态 `pending_review`）→ 合规检查 → `profile_review` 审批门（不同意则清空画像并带意见重新追问）。
+- **输入 / 输出**：`goal_input` + `profile_transcript` + `review_comment` → `ProfileAskResult`。
+- **审批门**：`profile_review`（必过）。
+- **稳定性**：最多 2 次尝试；离线用 `StubProfileAgent`。
+
+##### 3) 目标量化子 Agent（`goals`）
+
+- **能力**：调用确定性计算工具算未来目标金额（含通胀）、当前缺口、所需年化收益率、风险预算上限、是否在预算内；给出低收益情景与替代方案（提高月投 / 延长期限 / 降低目标）、敏感性分析、关键假设与警告；支持多目标。
+- **工作流程**：
+  1. 主 Agent 传入确认后的 `goal_input` 与 `review_comment`；
+  2. 子 Agent 循环调用 `calculate_goal` 计算每个目标、调用 `compliance_check` 自检，提交 `GoalOutput`；
+  3. 主 Agent 保存 `goal_quantification` 产物 → 合规检查 → 若存在刚性目标或超风险预算 → `rigid_goal_review` 审批门，否则直接完成或进入下一岗位；
+  4. 若审批被驳回，带 `review_comment` 重新调度本子 Agent；人工修订后重新走合规检查。
+- **输入 / 输出**：`goal_input` + `review_comment` → `GoalOutput`。
+- **审批门**：`rigid_goal_review`（刚性 / 超预算时）。
+- **稳定性**：最多 2 次尝试；离线用 `StubGoalAgent` 按公式生成。
+
+##### 4) 资产配置子 Agent（`allocation`）
+
+- **能力**：把目标映射到舱位，拆风险预算，计算核心-卫星比例，做压力测试（市场下跌 10%/20%/30% 估算回撤）；产出各舱比例、资产类别、关联目标、预期收益区间（标注非收益承诺）、估算最大回撤、流动性储备、约束校验、配置逻辑推演。
+- **工作流程**：
+  1. 主 Agent 先准备 `market_state`（状态中没有则调用市场状态工具），并传入 `goals`、`goal_list_for_mapping`、`profile`、`review_comment`；
+  2. 子 Agent 调工具循环 → 提交 `AllocationPlan`；
+  3. 主 Agent 用校验函数检查：各舱合计 100%、舱内资产类别合计 100%、汇总校验为 1、每个目标有归属；不通过则带 `validation_errors` 重试一轮；
+  4. 两轮仍失败 → `StubAllocationAgent` 兜底（审计 `agent_fallback`，模型标记 `+stub-fallback`）；
+  5. 保存 `allocation` 产物 → 合规检查 → 有目标跨多个舱位 → `allocation_review` 审批门。
+- **输入 / 输出**：`goals`、`goal_list_for_mapping`、`profile`、`market_state`、`review_comment`、`validation_errors` → `AllocationPlan`。
+- **审批门**：`allocation_review`（跨舱位依赖时）。
+- **稳定性**：两轮重试 + 校验回灌 + 确定性兜底。
+
+##### 5) 产品筛选子 Agent（`screening`）
+
+- **能力**：在配置方案给定的每个“舱位 × 资产类别”中挑出 1–3 只产品短名单（主推 + 备选），附指标与合同三要点；记录被剔除产品及原因；禁止编造产品代码或指标。
+- **工作流程**：
+  1. 主 Agent 先算出 `preselected_by_role`（确定性硬筛 + 排序后的候选池与合同要点）和约束（回撤容忍、禁止品类、流动性、币种需求），连同 `allocation`、`review_comment` 一起传入；
+  2. 子 Agent 在候选池内调用查询 / 筛选 / 排序 / 合同检索 / 合同要点工具，提交 `ScreenedPortfolio`；
+  3. 主 Agent 运行 `enrich_screened_portfolio`：校验代码在产品库中、回撤不超过容忍度、每类 ≤3 只，并用产品库真实数据重写指标 / 合同要点 / 中性选择逻辑；不合格的名单按固定规则重建并生成 `excluded_log`；
+  4. 校验不通过带 `validation_errors` 重试一轮；两轮失败 `StubScreeningAgent` 兜底；
+  5. 保存 `screening` 产物 → 合规检查 → `screening_review` 审批门（必过）。
+- **输入 / 输出**：`allocation`、`constraints`、`preselected_by_role`、`review_comment`、`validation_errors` → `ScreenedPortfolio`。
+- **审批门**：`screening_review`（必过）。
+- **稳定性**：两轮重试 + 确定性净化 / 重建 + 兜底并标注。
+
+##### 6) 动态陪伴子 Agent（`companion`，独立编排图）
+
+- **能力**：按三种触发生成三类报告之一——市场异动（事件触发）→ 市场异动解读；持仓偏离 ≥±5%（阈值触发）→ 纪律提醒 + 再平衡清单；季度 / 年度（定时触发）→ 定期复盘报告；读取主会话最新上游产物作为上下文；只新增 `companion_report`，不改写上游产物与父会话状态。
+- **工作流程**：
+  1. 触发入口（模拟按钮 / 定时器 / API）创建 `trigger_id`（幂等，重复 409），调度独立陪伴图；
+  2. 主 Agent（陪伴图）`trigger_load` 节点读取主会话最新 `profile / goals / allocation / screening`；
+  3. 子 Agent 接收 `trigger`、`portfolio_snapshot`、各项摘要，调用组合现状 / 再平衡 / 归因 / 历史类比 / 自检工具，提交 `CompanionReportEnvelope`；
+  4. 主 Agent 校验 `report_type` 与触发类型一致，并用对应报告模型校验；`_normalize_report` 统一字段、缺的解读用工具回填；失败重试一轮，再失败 `StubCompanionAgent` 兜底；
+  5. 保存 `companion_report` 产物 → 合规检查 → 若 `action_list` 非空 → `companion_gate`（`rebalance_confirm`）人工确认 → `finalize_report` 归档；无操作清单直接归档。
+- **输入 / 输出**：触发信息 + 持仓快照 + 上游摘要 → `CompanionReportEnvelope`。
+- **审批门**：`rebalance_confirm`（有操作清单时）。
+- **稳定性**：两轮重试 + 字段规范化回填 + 确定性兜底。
+
+> **说明**：本项目中的“主 Agent”是 **LangGraph 图 + 确定性路由**，不是 LLM 主管；子 Agent 之间不直接对话，也不做 LLM 自主 Handoff，所有交接都通过共享状态里的结构化产物和代码规则完成。这样流程可控、可审计，也便于用 `StubAgent` 替换真实模型做离线测试。
+
 ### 多智能体图（LangGraph）
 
 主图（投顾分析）：
