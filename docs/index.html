@@ -71,6 +71,25 @@
   a.primary { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; box-shadow: 0 10px 20px -12px rgba(29, 78, 216, .8); }
   a.primary:hover { filter: brightness(1.06); }
 
+  section.orchestration { margin-top: 30px; }
+  section.orchestration h2 { font-size: 18px; margin: 0 4px 12px; letter-spacing: -.01em; }
+  .lead { margin: 0 4px 14px; color: var(--ink2); font-size: 13.5px; line-height: 1.75; }
+  .lead b { color: var(--ink); }
+  .lead code, .agent code, .orch-note code, footer code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #1e3a8a; background: rgba(219, 234, 254, .65); padding: 1px 5px; border-radius: 6px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 14px; }
+  .flow-step { flex: 1 1 180px; background: rgba(255, 255, 255, .92); border: 1px solid rgba(226, 232, 240, .9); border-radius: 16px; padding: 11px 14px; box-shadow: 0 16px 34px -30px rgba(15, 23, 42, .4); font-size: 12.5px; color: var(--ink2); line-height: 1.55; }
+  .flow-step b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 3px; }
+  .flow-arrow { display: grid; place-items: center; color: #94a3b8; font-weight: 700; font-size: 16px; }
+  .agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .agent { background: rgba(255, 255, 255, .92); border: 1px solid rgba(226, 232, 240, .9); border-radius: 20px; padding: 14px 16px 12px; box-shadow: 0 22px 50px -38px rgba(15, 23, 42, .45); }
+  .agent-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .agent-no { width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; display: grid; place-items: center; font-size: 12.5px; font-weight: 700; flex: none; }
+  .agent h3 { margin: 0; font-size: 14.5px; letter-spacing: -.01em; }
+  .gate { margin-left: auto; font-size: 11.5px; font-weight: 600; color: #92400e; background: #fef3c7; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .agent p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--ink2); }
+  .agent p b { color: var(--ink); }
+  .orch-note { margin: 14px 4px 0; font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+
   section.gallery { margin-top: 30px; }
   section.gallery h2 { font-size: 18px; margin: 0 4px 12px; letter-spacing: -.01em; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -87,6 +106,9 @@
   @media (max-width: 720px) {
     .grid { grid-template-columns: 1fr; }
     figure.shot.wide { grid-column: auto; }
+    .agents { grid-template-columns: 1fr; }
+    .flow-arrow { display: none; }
+    .gate { margin-left: 0; }
     .card { border-radius: 20px; padding: 8px; }
     video { border-radius: 14px; }
     .meta { padding: 12px 4px 2px; }
@@ -125,6 +147,66 @@
         <a class="btn light" href="demo.mp4" download>下载 MP4</a>
       </div>
     </div>
+  </section>
+
+  <section class="orchestration">
+    <h2>多 Agent 系统编排</h2>
+    <p class="lead">
+      本系统的<b>主 Agent</b>不是另一个大模型，而是 <b>LangGraph 主图 / 陪伴图 + 确定性路由 + 共享状态</b>：负责拆解流程、挑下一个子 Agent、在审批门暂停等人工、汇总结果并收尾。
+      <b>6 个子 Agent</b>由 LangChain <code>create_agent</code> 构建，各自只有一份 Skill 说明书、一组固定工具和一个 Pydantic 输出契约；彼此不直接对话，只通过共享状态里的结构化产物交接。
+    </p>
+
+    <div class="flow" aria-label="主 Agent 与子 Agent 交互流程">
+      <div class="flow-step"><b>① 下发任务</b>主 Agent 按岗位裁剪上游字段，拼成一条 JSON 任务</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>② 子 Agent 执行</b>LangChain 工具循环：思考 → 选工具 → 调工具 → 观察 → 提交结果</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>③ 校验与落库</b>Pydantic 契约校验 + 岗位规则校验 + 产物版本化</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>④ 合规与审批</b>三层合规检查 → 需复核则暂停等人工 → 下一节点 / 重做 / 升级</div>
+    </div>
+
+    <div class="agents">
+      <article class="agent">
+        <div class="agent-top"><span class="agent-no">1</span><h3>需求接收 <code>intake</code></h3><span class="gate">门：参数确认</span></div>
+        <p><b>能力</b>：把一句话抽成目标参数（名称、年限、当前费用、已准备、月投入、类型、刚性、可接受回撤），金额换算成元；缺字段时一次只问一个；判断快捷目标 / 完整投顾流程；只抽明确说过的信息，不编造。</p>
+        <p><b>流程</b>：无工具，直接按规则抽取 → 参数齐全进参数确认卡；缺字段则暂停追问，用户回答以“补充”拼回原描述重新抽取。</p>
+      </article>
+
+      <article class="agent">
+        <div class="agent-top"><span class="agent-no">2</span><h3>客户画像 <code>profile</code></h3><span class="gate">门：画像复核（必过）</span></div>
+        <p><b>能力</b>：多轮 KYC 追问，整理基本情况、风险画像（评分 / 回撤 / 经验 / 行为偏差）、约束画像（禁止品类 / 流动性 / 币种 / ESG）与目标画像；可调用风险打分、敏感信息脱敏、禁用词自检。</p>
+        <p><b>流程</b>：读取目标参数与已有问答记录 → 信息不够就只问一个问题并记入记录 → 够了提交画像 → 合规检查 → 人工复核（驳回则清空重问）。</p>
+      </article>
+
+      <article class="agent">
+        <div class="agent-top"><span class="agent-no">3</span><h3>目标量化 <code>goals</code></h3><span class="gate">门：刚性目标复核</span></div>
+        <p><b>能力</b>：算未来目标金额（含通胀）、当前缺口、所需年化收益率、风险预算上限、是否在预算内；给出低收益情景与替代方案、敏感性分析、关键假设与提醒；支持多目标。</p>
+        <p><b>流程</b>：调用算账工具逐目标计算 → 禁用词自检 → 提交固定格式结果 → 合规检查 → 刚性或超预算时进人工复核，否则完成。</p>
+      </article>
+
+      <article class="agent">
+        <div class="agent-top"><span class="agent-no">4</span><h3>资产配置 <code>allocation</code></h3><span class="gate">门：配置方案复核</span></div>
+        <p><b>能力</b>：把目标映射到舱位、拆风险预算、算核心-卫星比例、做压力测试（下跌 10% / 20% / 30%）；产出舱位占比、资产类别、预期收益区间（非承诺）、约束校验与配置逻辑推演。</p>
+        <p><b>流程</b>：准备市场情况 → 调映射 / 拆预算 / 核心卫星 / 压力测试工具 → 提交方案 → 代码校验（合计 100%、目标全覆盖；失败带问题重试，再失败由模拟员工兜底）→ 合规 → 跨舱位时人工复核。</p>
+      </article>
+
+      <article class="agent">
+        <div class="agent-top"><span class="agent-no">5</span><h3>产品筛选 <code>screening</code></h3><span class="gate">门：短名单复核（必过）</span></div>
+        <p><b>能力</b>：为每个“舱位 × 资产类别”挑 1–3 只产品短名单（主推 + 备选），附指标与合同三要点（投资范围 / 费率 / 风险条款），记录被剔除产品及原因；禁止编造代码与指标。</p>
+        <p><b>流程</b>：代码先按规则预筛候选池 → 模型在候选池内挑选 → 代码校验并净化指标 / 合同要点（不合格则按规则重建）→ 合规检查 → 人工复核。</p>
+      </article>
+
+      <article class="agent">
+        <div class="agent-top"><span class="agent-no">6</span><h3>动态陪伴 <code>companion</code></h3><span class="gate">门：再平衡确认</span></div>
+        <p><b>能力</b>：独立编排图，按事件（市场异动）/ 阈值（持仓偏离 ≥ ±5%）/ 定时（季度、年度）触发生成三类报告：市场异动解读、纪律提醒 + 再平衡清单、定期复盘；只新增陪伴报告，不改上游产物。</p>
+        <p><b>流程</b>：读取主会话最新画像 / 目标 / 配置 / 短名单 → 调组合现状 / 再平衡 / 归因 / 历史类比工具 → 提交报告并规范化回填 → 合规检查 → 有操作清单时人工确认 → 归档。</p>
+      </article>
+    </div>
+
+    <p class="orch-note">
+      说明：每个子 Agent 产出后都会经过独立的三层合规评审（禁用词扫描 → 语义判定 → 标准揭示注入）；子 Agent 之间不做 LLM 自主对话或 Handoff，流程走向由代码规则决定。每一步的工具调用、合规结果、待审批与产物都通过 SSE 实时推送到页面时间线。
+    </p>
   </section>
 
   <section class="gallery">
