@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1560" viewBox="0 0 2560 1560" role="img" aria-label="多 Agent 系统编排 · 主 Agent 与子 Agent 怎么配合"><title>多 Agent 系统编排 · 谁干什么、怎么交接</title>
+<defs>
+  <filter id="rough" x="-4%" y="-6%" width="108%" height="114%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="17" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="blur80" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="70"/></filter>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.05" fill="#d9d3c4" opacity="0.65"/></pattern>
+  <pattern id="hatch-blue" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#f2f7fd"/><line x1="0" y1="0" x2="0" y2="14" stroke="#deebf9" stroke-width="4"/></pattern>
+  <pattern id="hatch-green" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#f0f8ef"/><line x1="0" y1="0" x2="0" y2="14" stroke="#d7ead5" stroke-width="4"/></pattern>
+  <pattern id="hatch-purple" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#f5f0fb"/><line x1="0" y1="0" x2="0" y2="14" stroke="#e4d8f3" stroke-width="4"/></pattern>
+  <marker id="ah-blue" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#3d6fb5"/></marker>
+  <marker id="ah-green" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#4f8f65"/></marker>
+  <marker id="ah-purple" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#7c5bb5"/></marker>
+  <marker id="ah-orange" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#d0862a"/></marker>
+  <marker id="ah-slate" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#94a3b8"/></marker>
+</defs>
+<rect width="2560" height="1560" fill="#faf8f1"/>
+<rect width="2560" height="1560" fill="url(#dots)" opacity="0.55"/>
+<ellipse cx="330" cy="560" rx="430" ry="390" fill="#cfe2fb" opacity="0.38" filter="url(#blur80)"/>
+<ellipse cx="1260" cy="600" rx="560" ry="420" fill="#d5eed8" opacity="0.34" filter="url(#blur80)"/>
+<ellipse cx="2200" cy="560" rx="380" ry="400" fill="#e7daf8" opacity="0.34" filter="url(#blur80)"/>
+<ellipse cx="1300" cy="1350" rx="900" ry="180" fill="#fff0bf" opacity="0.30" filter="url(#blur80)"/>
+<g id="header">
+<rect x="138" y="48" width="870" height="66" rx="18" fill="#ffe27a" opacity="0.78" transform="rotate(-1.2 573 81)"/>
+<circle cx="92" cy="90" r="42" fill="#fffefa" stroke="#18324b" stroke-width="3" filter="url(#rough)"/>
+<circle cx="92" cy="90" r="24" fill="none" stroke="#18324b" stroke-width="2.8"/>
+<text x="92" y="102" text-anchor="middle" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:34px;font-weight:700;">¥</text>
+<text x="146" y="108" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:60px;font-weight:700;font-style:italic;">多 Agent 编排：谁干什么、怎么交接</text>
+<text x="148" y="150" text-anchor="start" fill="#455a70" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:25px;font-weight:700;">主 Agent 管调度、六位子 Agent 各管一段 · 固定格式的成果交接 · 合规三关 · 该停就停等人拍板</text>
+<rect x="1400" y="26" width="1110" height="140" rx="18" fill="#fffdf6" stroke="#9aa9b8" stroke-width="2.2" stroke-dasharray="7 6" filter="url(#rough)"/>
+<text x="1426" y="56" text-anchor="start" fill="#c55d48" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:19px;font-weight:700;">四句话看懂</text>
+<circle cx="1432" cy="79" r="3.6" fill="#d0862a"/>
+<text x="1444" y="84" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.5px;font-weight:400;">主 Agent 是“流程调度员”，不是更大的模型</text>
+<circle cx="1432" cy="101" r="3.6" fill="#d0862a"/>
+<text x="1444" y="106" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.5px;font-weight:400;">子 Agent 各管一段，不聊天，只交固定格式的成果</text>
+<circle cx="1432" cy="123" r="3.6" fill="#d0862a"/>
+<text x="1444" y="128" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.5px;font-weight:400;">每份成果都要过合规三关，关键处停下来等人拍板</text>
+<circle cx="1432" cy="145" r="3.6" fill="#d0862a"/>
+<text x="1444" y="150" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.5px;font-weight:400;">所有数字由固定小工具算，模型只负责选工具、填参数</text>
+</g>
+<g id="panels">
+<rect x="55" y="184" width="760" height="872" rx="28" fill="#1d3248" opacity="0.1"/><rect x="50" y="178" width="760" height="872" rx="28" fill="url(#hatch-blue)" stroke="#3d6fb5" stroke-width="3.4" filter="url(#rough)"/>
+<rect x="845" y="184" width="890" height="872" rx="28" fill="#1d3248" opacity="0.1"/><rect x="840" y="178" width="890" height="872" rx="28" fill="url(#hatch-green)" stroke="#25553d" stroke-width="3.4" filter="url(#rough)"/>
+<rect x="1765" y="184" width="750" height="872" rx="28" fill="#1d3248" opacity="0.1"/><rect x="1760" y="178" width="750" height="872" rx="28" fill="url(#hatch-purple)" stroke="#7c5bb5" stroke-width="3.4" filter="url(#rough)"/>
+</g>
+<circle cx="94" cy="211" r="20" fill="#1d3248" opacity="0.16"/><circle cx="92" cy="208" r="20" fill="#3d6fb5" stroke="#fffefa" stroke-width="2.2"/><text x="92" y="215.92" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:22px;font-weight:700;">1</text><text x="124" y="218" text-anchor="start" fill="#24497a" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:31px;font-weight:700;">主 Agent · 流程调度员</text><text x="124" y="246" text-anchor="start" fill="#455a70" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:15.5px;font-weight:400;font-style:italic;">它不是更大的模型，而是提前定好的流程和规则</text>
+<rect x="82" y="286" width="704" height="290" rx="16" fill="#1d3248" opacity="0.08"/><rect x="78" y="280" width="704" height="290" rx="16" fill="#fffefa" stroke="#3d6fb5" stroke-width="2.2" filter="url(#rough)"/>
+<text x="98" y="316" text-anchor="start" fill="#24497a" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:21px;font-weight:700;">主 Agent 要做的 5 件事</text>
+<circle cx="102" cy="351" r="4.6" fill="#3d6fb5"/>
+<text x="120" y="356" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.2px;font-weight:400;">看看现在走到哪一步、手里有哪些材料</text>
+<circle cx="102" cy="392" r="4.6" fill="#3d6fb5"/>
+<text x="120" y="397" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.2px;font-weight:400;">按流程挑下一位子 Agent，只把用得到的材料递过去</text>
+<circle cx="102" cy="433" r="4.6" fill="#3d6fb5"/>
+<text x="120" y="438" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.2px;font-weight:400;">收下固定格式的成果，检查一遍，存成新的一版</text>
+<circle cx="102" cy="474" r="4.6" fill="#3d6fb5"/>
+<text x="120" y="479" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.2px;font-weight:400;">成果先送“合规三关”；该停的地方停下来等人拍板</text>
+<circle cx="102" cy="515" r="4.6" fill="#3d6fb5"/>
+<text x="120" y="520" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:15.2px;font-weight:400;">把每一步记到操作记录里，并实时显示在页面上</text>
+<rect x="82" y="594" width="704" height="268" rx="16" fill="#1d3248" opacity="0.08"/><rect x="78" y="588" width="704" height="268" rx="16" fill="#fffefa" stroke="#3d6fb5" stroke-width="2.2" filter="url(#rough)"/>
+<text x="98" y="622" text-anchor="start" fill="#24497a" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:21px;font-weight:700;">公共记录 · 短期记忆（一直摆在桌面上）</text>
+<circle cx="103" cy="653.0" r="9.2" fill="#3d6fb5" opacity="0.92"/>
+<text x="103" y="657.5" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:11.5px;font-weight:700;">1</text>
+<text x="121" y="658.0" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">客户原话 + 后面的补充</text>
+<circle cx="103" cy="679.5" r="9.2" fill="#3d6fb5" opacity="0.92"/>
+<text x="103" y="684.0" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:11.5px;font-weight:700;">2</text>
+<text x="121" y="684.5" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">确认后的目标参数</text>
+<circle cx="103" cy="706.0" r="9.2" fill="#3d6fb5" opacity="0.92"/>
+<text x="103" y="710.5" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:11.5px;font-weight:700;">3</text>
+<text x="121" y="711.0" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">问客户的问答记录</text>
+<circle cx="103" cy="732.5" r="9.2" fill="#3d6fb5" opacity="0.92"/>
+<text x="103" y="737.0" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:11.5px;font-weight:700;">4</text>
+<text x="121" y="737.5" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">审核意见 / 驳回理由</text>
+<circle cx="103" cy="759.0" r="9.2" fill="#3d6fb5" opacity="0.92"/>
+<text x="103" y="763.5" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:11.5px;font-weight:700;">5</text>
+<text x="121" y="764.0" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">各阶段交出的成果</text>
+<circle cx="103" cy="785.5" r="9.2" fill="#3d6fb5" opacity="0.92"/>
+<text x="103" y="790.0" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:11.5px;font-weight:700;">6</text>
+<text x="121" y="790.5" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">检查结果与失败次数</text>
+<circle cx="103" cy="812.0" r="9.2" fill="#3d6fb5" opacity="0.92"/>
+<text x="103" y="816.5" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:11.5px;font-weight:700;">7</text>
+<text x="121" y="817.0" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">现在停在等谁 / 当前进度</text>
+<rect x="446" y="640" width="316" height="196" rx="14" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.8" stroke-dasharray="6 5" filter="url(#rough)"/>
+<text x="464" y="672" text-anchor="start" fill="#24497a" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:15.5px;font-weight:700;">随时存档</text>
+<text x="464" y="700" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">整张桌面随时存档，</text>
+<text x="464" y="724" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">刷新页面或重启服务，</text>
+<text x="464" y="748" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">都能从停下的地方接着来。</text>
+<text x="464" y="772" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">每版成果、每步操作另外留底。</text>
+<rect x="82" y="880" width="704" height="152" rx="16" fill="#1d3248" opacity="0.08"/><rect x="78" y="874" width="704" height="152" rx="16" fill="#fffefa" stroke="#3d6fb5" stroke-width="2.2" filter="url(#rough)"/>
+<text x="98" y="908" text-anchor="start" fill="#24497a" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:21px;font-weight:700;">为什么这样稳</text>
+<circle cx="102" cy="933" r="4.6" fill="#3d6fb5"/>
+<text x="120" y="938" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.6px;font-weight:400;">谁先谁后、什么时候停、失败怎么办 —— 全写死在规则里，不让模型临时发挥</text>
+<circle cx="102" cy="964" r="4.6" fill="#3d6fb5"/>
+<text x="120" y="969" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.6px;font-weight:400;">每个子 Agent 只看自己那份材料，干完交成果，不记得上次聊了什么</text>
+<circle cx="884" cy="211" r="20" fill="#1d3248" opacity="0.16"/><circle cx="882" cy="208" r="20" fill="#25553d" stroke="#fffefa" stroke-width="2.2"/><text x="882" y="215.92" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:22px;font-weight:700;">2</text><text x="914" y="218" text-anchor="start" fill="#25553d" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:31px;font-weight:700;">六位子 Agent · 各管一段</text><text x="914" y="246" text-anchor="start" fill="#455a70" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:15.5px;font-weight:400;font-style:italic;">同一个套路：一份工作说明书 + 一组固定小工具 + 一张固定格式的交接单</text>
+<rect x="864" y="286" width="416" height="236" rx="16" fill="#1d3248" opacity="0.08"/><rect x="860" y="280" width="416" height="236" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.2" filter="url(#rough)"/>
+<circle cx="888" cy="306" r="13" fill="#4f8f65" stroke="#fffefa" stroke-width="2"/>
+<text x="888" y="311.2" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:14.5px;font-weight:700;">1</text>
+<text x="910" y="313" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700;">听需求</text>
+<rect x="1192.8" y="294" width="69.2" height="24" rx="12.0" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/><text x="1227.3999999999999" y="310.248" text-anchor="middle" fill="#4f8f65" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">要人确认</text>
+<text x="878" y="336" text-anchor="start" fill="#25553d" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:13.0px;font-weight:400;font-style:italic;">把一句话变成参数 · 停下点：参数确认卡</text>
+<line x1="878" y1="346" x2="1258" y2="346" stroke="#4f8f65" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+<text x="878" y="366" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">会什么</text>
+<text x="878" y="384.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">从一句话里抓出目标、年限、要花多少钱、</text>
+<text x="878" y="402.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">已存多少、每月投多少、类型、刚性和回撤；</text>
+<text x="878" y="420.4" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">没说的不编，金额统一换算成元。</text>
+<text x="878" y="440" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">怎么干</text>
+<text x="878" y="458.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">按规则抽取 → 缺哪项就只问那一个</text>
+<text x="878" y="476.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">→ 用户补完合起来再听 → 交参数确认卡（可改）</text>
+<rect x="1298" y="286" width="416" height="236" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1294" y="280" width="416" height="236" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.2" filter="url(#rough)"/>
+<circle cx="1322" cy="306" r="13" fill="#4f8f65" stroke="#fffefa" stroke-width="2"/>
+<text x="1322" y="311.2" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:14.5px;font-weight:700;">2</text>
+<text x="1344" y="313" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700;">了解客户</text>
+<rect x="1626.8" y="294" width="69.2" height="24" rx="12.0" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/><text x="1661.3999999999999" y="310.248" text-anchor="middle" fill="#4f8f65" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">必过复核</text>
+<text x="1312" y="336" text-anchor="start" fill="#25553d" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:13.0px;font-weight:400;font-style:italic;">一问一答补齐画像 · 停下点：画像复核</text>
+<line x1="1312" y1="346" x2="1692" y2="346" stroke="#4f8f65" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+<text x="1312" y="366" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">会什么</text>
+<text x="1312" y="384.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">问清家里几口人、收入、负债、投资经验；</text>
+<text x="1312" y="402.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">给出风险评分、不能碰的品类、能接受的回撤；</text>
+<text x="1312" y="420.4" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">手机号、证件号这类敏感信息可以打码。</text>
+<text x="1312" y="440" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">怎么干</text>
+<text x="1312" y="458.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">看还缺什么 → 缺就只问一个，记下问答</text>
+<text x="1312" y="476.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">→ 觉得够了交画像 → 过合规 → 交人复核</text>
+<rect x="864" y="532" width="416" height="236" rx="16" fill="#1d3248" opacity="0.08"/><rect x="860" y="526" width="416" height="236" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.2" filter="url(#rough)"/>
+<circle cx="888" cy="552" r="13" fill="#4f8f65" stroke="#fffefa" stroke-width="2"/>
+<text x="888" y="557.2" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:14.5px;font-weight:700;">3</text>
+<text x="910" y="559" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700;">算目标</text>
+<rect x="1181.0" y="540" width="81.0" height="24" rx="12.0" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/><text x="1221.5" y="556.248" text-anchor="middle" fill="#4f8f65" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">看情况复核</text>
+<text x="878" y="582" text-anchor="start" fill="#25553d" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:13.0px;font-weight:400;font-style:italic;">未来要多少钱、要赚多少 · 停下点：刚性或超预算</text>
+<line x1="878" y1="592" x2="1258" y2="592" stroke="#4f8f65" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+<text x="878" y="612" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">会什么</text>
+<text x="878" y="630.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">算上通胀后未来要花多少钱、现在缺口多少、</text>
+<text x="878" y="648.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">每年得赚多少、风险上限在哪；</text>
+<text x="878" y="666.4" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">再给保守情形的替代办法（多存 / 延期 / 降目标）</text>
+<text x="878" y="686" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">怎么干</text>
+<text x="878" y="704.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">用算账小工具逐项算 → 自检禁用语</text>
+<text x="878" y="722.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">→ 交固定格式结果 → 过合规 → 交人看或继续</text>
+<rect x="1298" y="532" width="416" height="236" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1294" y="526" width="416" height="236" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.2" filter="url(#rough)"/>
+<circle cx="1322" cy="552" r="13" fill="#4f8f65" stroke="#fffefa" stroke-width="2"/>
+<text x="1322" y="557.2" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:14.5px;font-weight:700;">4</text>
+<text x="1344" y="559" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700;">分篮子</text>
+<rect x="1615.0" y="540" width="81.0" height="24" rx="12.0" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/><text x="1655.5" y="556.248" text-anchor="middle" fill="#4f8f65" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">看情况复核</text>
+<text x="1312" y="582" text-anchor="start" fill="#25553d" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:13.0px;font-weight:400;font-style:italic;">钱放哪几类、各占多少 · 停下点：目标跨篮子</text>
+<line x1="1312" y1="592" x2="1692" y2="592" stroke="#4f8f65" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+<text x="1312" y="612" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">会什么</text>
+<text x="1312" y="630.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">把每个目标分到不同篮子；算每篮“打底”与“增强”比例；</text>
+<text x="1312" y="648.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">做压力测试（跌 10% / 20% / 30% 会亏多少）。</text>
+<text x="1312" y="686" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">怎么干</text>
+<text x="1312" y="704.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">对应篮子 → 拆风险预算 → 算比例 → 压力测试 → 交方案</text>
+<text x="1312" y="722.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">程序核对：合计 100%、目标都有归属；不行就带问题重来，</text>
+<text x="1312" y="740.4" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">再不行换“模拟员工”按模板出一份并标注。</text>
+<rect x="864" y="778" width="416" height="236" rx="16" fill="#1d3248" opacity="0.08"/><rect x="860" y="772" width="416" height="236" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.2" filter="url(#rough)"/>
+<circle cx="888" cy="798" r="13" fill="#4f8f65" stroke="#fffefa" stroke-width="2"/>
+<text x="888" y="803.2" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:14.5px;font-weight:700;">5</text>
+<text x="910" y="805" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700;">选产品</text>
+<rect x="1192.8" y="786" width="69.2" height="24" rx="12.0" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/><text x="1227.3999999999999" y="802.248" text-anchor="middle" fill="#4f8f65" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">必过复核</text>
+<text x="878" y="828" text-anchor="start" fill="#25553d" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:13.0px;font-weight:400;font-style:italic;">每个篮子里挑哪几只 · 停下点：短名单复核</text>
+<line x1="878" y1="838" x2="1258" y2="838" stroke="#4f8f65" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+<text x="878" y="858" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">会什么</text>
+<text x="878" y="876.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">从候选池里挑 1–3 只（一只主推 + 备选），带近 3 年</text>
+<text x="878" y="894.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">表现、回撤、费用和合同要点；记下谁被淘汰、为什么。</text>
+<text x="878" y="932" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">怎么干</text>
+<text x="878" y="950.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">程序先按条件筛出候选池 → 在池里挑 → 程序核对并改写</text>
+<text x="878" y="968.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">真实的指标与要点（代码须在库里、回撤不超底线，</text>
+<text x="878" y="986.4" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">不合格就按规则重选）→ 过合规 → 交人复核。</text>
+<rect x="1298" y="778" width="416" height="236" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1294" y="772" width="416" height="236" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.2" filter="url(#rough)"/>
+<circle cx="1322" cy="798" r="13" fill="#4f8f65" stroke="#fffefa" stroke-width="2"/>
+<text x="1322" y="803.2" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:14.5px;font-weight:700;">6</text>
+<text x="1344" y="805" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700;">事后陪伴</text>
+<rect x="1615.0" y="786" width="81.0" height="24" rx="12.0" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/><text x="1655.5" y="802.248" text-anchor="middle" fill="#4f8f65" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">看情况确认</text>
+<text x="1312" y="828" text-anchor="start" fill="#25553d" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:13.0px;font-weight:400;font-style:italic;">隔段时间看看要不要调整 · 停下点：有买卖清单时</text>
+<line x1="1312" y1="838" x2="1692" y2="838" stroke="#4f8f65" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+<text x="1312" y="858" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">会什么</text>
+<text x="1312" y="876.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">市场出大事 / 持仓偏超 5% / 到季度或年度 时触发；</text>
+<text x="1312" y="894.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">出三类报告之一：异动解读、再平衡清单、定期复盘；</text>
+<text x="1312" y="912.4" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">只新增报告，不改原来的方案。</text>
+<text x="1312" y="932" text-anchor="start" fill="#25553d" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;">怎么干</text>
+<text x="1312" y="950.0" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">先读客户最新画像、目标、方案、短名单 → 用工具算</text>
+<text x="1312" y="968.2" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">现状、偏离、归因、找历史相似情况 → 过合规 → 有清单</text>
+<text x="1312" y="986.4" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">就等人确认 → 归档。</text>
+<circle cx="1804" cy="211" r="20" fill="#1d3248" opacity="0.16"/><circle cx="1802" cy="208" r="20" fill="#7c5bb5" stroke="#fffefa" stroke-width="2.2"/><text x="1802" y="215.92" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:22px;font-weight:700;">3</text><text x="1834" y="218" text-anchor="start" fill="#5b3b8f" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:31px;font-weight:700;">成果出门前的两道关</text><text x="1834" y="246" text-anchor="start" fill="#455a70" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:15.5px;font-weight:400;font-style:italic;">合规三关 + 人工拍板；过不了就退回重做</text>
+<rect x="1792" y="286" width="694" height="284" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1788" y="280" width="694" height="284" rx="16" fill="#fffefa" stroke="#7c5bb5" stroke-width="2.2" filter="url(#rough)"/>
+<text x="1806" y="314" text-anchor="start" fill="#5b3b8f" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:21px;font-weight:700;">第一道 · 合规三关（每份成果都要过）</text>
+<circle cx="1824" cy="347" r="11" fill="#7c5bb5" stroke="#fffefa" stroke-width="1.6"/>
+<text x="1824" y="351.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:12.5px;font-weight:700;">1</text>
+<text x="1846" y="352" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">查禁用语：把“保本、保证收益、稳赚不赔”这类话找出来；</text>
+<text x="1846" y="374" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">“不保证收益”这种否定说法不算。</text>
+<circle cx="1824" cy="409" r="11" fill="#7c5bb5" stroke="#fffefa" stroke-width="1.6"/>
+<text x="1824" y="413.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:12.5px;font-weight:700;">2</text>
+<text x="1846" y="414" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">小模型复看：只拦明确违规（乱承诺、把过去说成未来、</text>
+<text x="1846" y="436" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">没有风险提示、推荐超出承受力的东西、吹牛）；它自己出故障</text>
+<text x="1846" y="458" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">就不放行、转人工。</text>
+<circle cx="1824" cy="491" r="11" fill="#7c5bb5" stroke="#fffefa" stroke-width="1.6"/>
+<text x="1824" y="495.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:12.5px;font-weight:700;">3</text>
+<text x="1846" y="496" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">补风险提示：缺“不构成承诺 / 投资有风险”这类标准提示，</text>
+<text x="1846" y="518" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">程序直接补上。</text>
+<rect x="1792" y="586" width="694" height="268" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1788" y="580" width="694" height="268" rx="16" fill="#fffefa" stroke="#7c5bb5" stroke-width="2.2" filter="url(#rough)"/>
+<text x="1806" y="614" text-anchor="start" fill="#5b3b8f" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:21px;font-weight:700;">第二道 · 该停就停，等人拍板</text>
+<text x="1810" y="642" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">会停的地方：参数确认 · 画像 · 刚性目标 · 配置方案 ·</text>
+<text x="1810" y="663" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">产品短名单 · 再平衡清单 · 连续 3 次过不了合规</text>
+<circle cx="1818" cy="693" r="3.6" fill="#d0862a"/>
+<text x="1830" y="698" text-anchor="start" fill="#5b3b8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;">同意</text>
+<text x="1866.4" y="698" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">→  从停下的地方接着往下走</text>
+<circle cx="1818" cy="726" r="3.6" fill="#d0862a"/>
+<text x="1830" y="731" text-anchor="start" fill="#5b3b8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;">驳回并写意见</text>
+<text x="1923.2" y="731" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">→  退回重做（最多 3 次，还不行升级给人工定）</text>
+<circle cx="1818" cy="759" r="3.6" fill="#d0862a"/>
+<text x="1830" y="764" text-anchor="start" fill="#5b3b8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;">直接改内容</text>
+<text x="1909.0" y="764" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">→  检查格式后重新过合规</text>
+<circle cx="1818" cy="792" r="3.6" fill="#d0862a"/>
+<text x="1830" y="797" text-anchor="start" fill="#5b3b8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;">回答追问</text>
+<text x="1894.8" y="797" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:400;">→  把回答记进“公共记录”继续</text>
+<rect x="1792" y="870" width="694" height="164" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1788" y="864" width="694" height="164" rx="16" fill="#fffefa" stroke="#7c5bb5" stroke-width="2.2" filter="url(#rough)"/>
+<text x="1806" y="898" text-anchor="start" fill="#5b3b8f" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700;">每一步都留下了什么</text>
+<circle cx="1818" cy="925" r="3.6" fill="#7c5bb5"/>
+<text x="1830" y="930" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">每版成果都留着：新版顶替旧版，旧版还能回看</text>
+<circle cx="1818" cy="951" r="3.6" fill="#7c5bb5"/>
+<text x="1830" y="956" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">每一步操作都记着：谁在什么时候点了什么、写了什么</text>
+<circle cx="1818" cy="977" r="3.6" fill="#7c5bb5"/>
+<text x="1830" y="982" text-anchor="start" fill="#2c3e50" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14.0px;font-weight:400;">页面时间线实时滚动：工具调用、合规结果、待审批</text>
+<g id="flow">
+<circle cx="94" cy="1111" r="20" fill="#1d3248" opacity="0.16"/><circle cx="92" cy="1108" r="20" fill="#d0862a" stroke="#fffefa" stroke-width="2.2"/><text x="92" y="1115.92" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:22px;font-weight:700;">4</text>
+<text x="124" y="1118" text-anchor="start" fill="#7a4a12" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:30px;font-weight:700;">一次完整流程长什么样（完整投顾）</text>
+<text x="124" y="1146" text-anchor="start" fill="#455a70" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:15.5px;font-weight:400;font-style:italic;">每份成果出来都先过“合规三关”，需要人看的地方会停下来等人；全部走完就归档</text>
+<path d="M 1910 1112 L 1962 1112" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#ah-slate)"/>
+<text x="1972" y="1117" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:14px;font-weight:400;">流程往下走</text>
+<rect x="2110.0" y="1098" width="102.6" height="24" rx="12.0" fill="#fef3c7" stroke="#d0862a" stroke-width="1.6"/><text x="2161.3" y="1114.248" text-anchor="middle" fill="#92400e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">要人拍板的地方</text>
+<text x="2280" y="1117" text-anchor="start" fill="#6b7c8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.5px;font-weight:400;">第 8 步由事件 / 偏离 / 定时另行触发</text>
+<rect x="59" y="1176" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="55" y="1170" width="590" height="142" rx="16" fill="#fffefa" stroke="#3d6fb5" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="87" cy="1200" r="15" fill="#3d6fb5" stroke="#fffefa" stroke-width="1.8"/>
+<text x="87" y="1205.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">1</text>
+<text x="111" y="1207" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">听需求</text>
+<text x="75" y="1242" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">用户说一句话（也可以填精确表单）</text>
+<text x="75" y="1264" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">没提到的字段不瞎编，金额换算成元</text>
+<text x="655" y="1247" text-anchor="middle" fill="#94a3b8" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:17px;font-weight:700;">→</text>
+<rect x="669" y="1176" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="665" y="1170" width="590" height="142" rx="16" fill="#fffefa" stroke="#3d6fb5" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="697" cy="1200" r="15" fill="#3d6fb5" stroke="#fffefa" stroke-width="1.8"/>
+<text x="697" y="1205.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">2</text>
+<text x="721" y="1207" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">补问与确认参数</text>
+<rect x="1162.0" y="1185" width="79.0" height="24" rx="12.0" fill="#fef3c7" stroke="#d0862a" stroke-width="1.6"/><text x="1201.5" y="1201.248" text-anchor="middle" fill="#92400e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">要人点确认</text>
+<text x="685" y="1242" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">缺什么只问一个；用户补完合起来再听</text>
+<text x="685" y="1264" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">参数确认卡可修改，改完再确认一次</text>
+<text x="1265" y="1247" text-anchor="middle" fill="#94a3b8" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:17px;font-weight:700;">→</text>
+<rect x="1279" y="1176" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1275" y="1170" width="590" height="142" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="1307" cy="1200" r="15" fill="#4f8f65" stroke="#fffefa" stroke-width="1.8"/>
+<text x="1307" y="1205.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">3</text>
+<text x="1331" y="1207" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">了解客户</text>
+<rect x="1783.8" y="1185" width="67.2" height="24" rx="12.0" fill="#fef3c7" stroke="#d0862a" stroke-width="1.6"/><text x="1817.3999999999999" y="1201.248" text-anchor="middle" fill="#92400e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">画像复核</text>
+<text x="1295" y="1242" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">一问一答补齐画像：家庭、收入、负债、经验</text>
+<text x="1295" y="1264" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">风险评分 + 敏感信息打码；驳回就清空重问</text>
+<text x="1875" y="1247" text-anchor="middle" fill="#94a3b8" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:17px;font-weight:700;">→</text>
+<rect x="1889" y="1176" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1885" y="1170" width="590" height="142" rx="16" fill="#fffefa" stroke="#4f8f65" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="1917" cy="1200" r="15" fill="#4f8f65" stroke="#fffefa" stroke-width="1.8"/>
+<text x="1917" y="1205.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">4</text>
+<text x="1941" y="1207" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">算目标</text>
+<rect x="2351.8" y="1185" width="109.2" height="24" rx="12.0" fill="#fef3c7" stroke="#d0862a" stroke-width="1.6"/><text x="2406.3959999999997" y="1201.248" text-anchor="middle" fill="#92400e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">刚性/超预算复核</text>
+<text x="1905" y="1242" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">用算账小工具算未来要多少钱、缺口、所需年化</text>
+<text x="1905" y="1264" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">刚性目标或超出风险预算 → 交人复核</text>
+<rect x="59" y="1332" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="55" y="1326" width="590" height="142" rx="16" fill="#fffefa" stroke="#d0862a" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="87" cy="1356" r="15" fill="#d0862a" stroke="#fffefa" stroke-width="1.8"/>
+<text x="87" y="1361.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">5</text>
+<text x="111" y="1363" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">分篮子</text>
+<rect x="552.0" y="1341" width="79.0" height="24" rx="12.0" fill="#fef3c7" stroke="#d0862a" stroke-width="1.6"/><text x="591.5" y="1357.248" text-anchor="middle" fill="#92400e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">跨篮子复核</text>
+<text x="75" y="1398" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">舱位映射、拆风险预算、打底/增强、压力测试</text>
+<text x="75" y="1420" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">程序核对合计 100%、每个目标都有归属</text>
+<text x="655" y="1403" text-anchor="middle" fill="#94a3b8" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:17px;font-weight:700;">→</text>
+<rect x="669" y="1332" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="665" y="1326" width="590" height="142" rx="16" fill="#fffefa" stroke="#d0862a" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="697" cy="1356" r="15" fill="#d0862a" stroke="#fffefa" stroke-width="1.8"/>
+<text x="697" y="1361.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">6</text>
+<text x="721" y="1363" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">选产品</text>
+<rect x="1162.0" y="1341" width="79.0" height="24" rx="12.0" fill="#fef3c7" stroke="#d0862a" stroke-width="1.6"/><text x="1201.5" y="1357.248" text-anchor="middle" fill="#92400e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">短名单复核</text>
+<text x="685" y="1398" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">程序先筛候选池 → 子 Agent 从池里挑 1–3 只</text>
+<text x="685" y="1420" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">程序核对并改写真实指标，不许编代码和数字</text>
+<text x="1265" y="1403" text-anchor="middle" fill="#94a3b8" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:17px;font-weight:700;">→</text>
+<rect x="1279" y="1332" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1275" y="1326" width="590" height="142" rx="16" fill="#fffefa" stroke="#7c5bb5" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="1307" cy="1356" r="15" fill="#7c5bb5" stroke="#fffefa" stroke-width="1.8"/>
+<text x="1307" y="1361.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">7</text>
+<text x="1331" y="1363" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">归档</text>
+<text x="1295" y="1398" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">结果存成新版本，会话标记完成</text>
+<text x="1295" y="1420" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">页面提示完成，可导出可打印报告</text>
+<text x="1875" y="1403" text-anchor="middle" fill="#94a3b8" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:17px;font-weight:700;">→</text>
+<rect x="1889" y="1332" width="590" height="142" rx="16" fill="#1d3248" opacity="0.08"/><rect x="1885" y="1326" width="590" height="142" rx="16" fill="#fffefa" stroke="#2f8f8a" stroke-width="2.4" filter="url(#rough)"/>
+<circle cx="1917" cy="1356" r="15" fill="#2f8f8a" stroke="#fffefa" stroke-width="1.8"/>
+<text x="1917" y="1361.4" text-anchor="middle" fill="#ffffff" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:15px;font-weight:700;">8</text>
+<text x="1941" y="1363" text-anchor="start" fill="#18324b" style="font-family:'STKaiti','KaiTi','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;">事后陪伴</text>
+<rect x="2370.2" y="1341" width="90.8" height="24" rx="12.0" fill="#fef3c7" stroke="#d0862a" stroke-width="1.6"/><text x="2415.6" y="1357.248" text-anchor="middle" fill="#92400e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;">有清单时确认</text>
+<text x="1905" y="1398" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">市场异动 / 偏离超 5% / 季度年度 定时触发</text>
+<text x="1905" y="1420" text-anchor="start" fill="#334155" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">只新增报告，不改原来的画像、目标与方案</text>
+</g>
+<text x="62" y="1522" text-anchor="start" fill="#6b7c8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">说明：子 Agent 之间不直接聊天、不互相转交任务；交接只靠“公共记录”里固定格式的成果。所有数字由小工具算，模型只负责选工具、填参数。</text>
+<text x="2498" y="1522" text-anchor="end" fill="#6b7c8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:400;">流程走向由代码规则决定，不由模型临时发挥</text>
+</svg>

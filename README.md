@@ -131,6 +131,10 @@
 
 ### 多 Agent 系统编排（主 Agent 与子 Agent 的交互）
 
+![多 Agent 编排 · 主 Agent 与子 Agent 怎么配合（通俗版流程图）](docs/multi-agent-orchestration.png)
+
+> 高清原图：[PNG](docs/multi-agent-orchestration.png) · [可编辑 SVG](docs/multi-agent-orchestration.svg)（2560×1560，与全局框架图同一风格；图中用通俗说法，不使用专业术语）
+
 本系统的“主 Agent”不是另一个大模型，而是 **LangGraph 主图 / 陪伴图 + `routing.py` 确定性路由 + 共享 `AdvisoryState`**：它负责拆解流程、选择下一个子 Agent、决定何时暂停等人工、汇总结果并收尾。**子 Agent** 是用 LangChain 1.x `create_agent` 构建的 6 个岗位 Agent，各自只有一份 Skill 说明书、一组固定工具和一个 Pydantic 输出契约；它们不保存对话历史，也不直接互相调用。
 
 #### 角色与交互协议
